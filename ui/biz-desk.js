@@ -3,7 +3,7 @@ const BusinessHub=(()=>{
  const c=globalThis.bizCore,en=()=>!!globalThis.haosEN,t=(a,b)=>en()?a:b,x=v=>esc(String(v??''))
  const match=s=>globalThis.bizForecast.intent(s).matches||/singular business|утренн.{0,4} сводк|сводк.{0,15}(бизнес|организаци|компани|догов|платеж)|кто нам должен|кому (?:мы )?должны|что (?:пора |нужно )?продл|сроки продлен|покажи (?:мои )?(?:платежи|оплаты|просрочки|продления|обязательства|согласования|контрагент)|(?:создай|выстави|подготовь) (?:сч[её]т(?=\s|[.!?]|$)|акт |акт$|коммерческое предложени)|morning brief|business (?:brief|summary|dashboard)|who owes us|what do we owe|(?:show|check) (?:my )?(?:obligations|renewals|approvals|invoices|payments)|create (?:an? )?(?:invoice|proposal)/i.test(s)
  let unread=false
- const link=()=>'<button id="bizLink" onclick="DocumentsHub.open({business:true})">'+icon('briefcase-business')+t('Business','Бизнес')+'<span id="bizDot" '+(unread?'':'hidden')+'></span></button>'
+ const link=()=>'<button id="bizLink" onclick="DocumentsHub.open({business:true})">'+icon('briefcase-business')+t('Business','Бизнес')+'<span id="bizDot" '+(unread?'':'hidden')+'></span></button><button id="cashLink" onclick="BusinessHub.open(&quot;bank&quot;)">'+icon('landmark')+t('Money','Деньги')+'</button>'
  window.onBusiness?.(type=>{
   if(type==='today'||type==='todayOpen')return
   if(type==='open'&&!modal.open)return open()

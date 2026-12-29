@@ -65,3 +65,16 @@ body dialog[open]:has(#coRoot),body dialog[open]:has(#td){width:min(816px,95vw);
 
 #coRoot #coLeave{width:100%;padding:14px;border-radius:15px;background:var(--control);border:1px solid var(--line)}
 #coRoot #coLeave:not([hidden]){display:grid;gap:10px}
+
+body aside.shortRail>button#cashLink{display:none}
+#settingsDesk{container-type:inline-size}
+@container (min-width:825px){
+ #settingsDesk #prefPanel-account,#settingsDesk #prefPanel-look{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ #settingsDesk #prefPanel-account .prefEditor{grid-column:2;grid-row:1/3}
+ #settingsDesk #prefPanel-account .prefModel{grid-column:1;grid-row:2}
+ #settingsDesk #prefPanel-account #connections{grid-column:1;grid-row:1;min-width:0}
+ #settingsDesk #prefPanel-account .prefAccountTop,#settingsDesk #prefPanel-account .prefAccountMail{flex-wrap:wrap;gap:12px}
+ #settingsDesk #prefPanel-account .prefAccountTop>div,#settingsDesk #prefPanel-account .prefAccountMail>div{min-width:0;overflow-wrap:anywhere}
+ #settingsDesk #prefPanel-look .prefTheme{min-width:0;gap:12px}
+ #settingsDesk #prefPanel-look .prefSketch{height:148px}
+}
