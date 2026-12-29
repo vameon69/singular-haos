@@ -1,0 +1,865 @@
+dialog [data-sheet-back]{display:inline-flex;gap:6px;align-items:center;flex:none;min-height:34px;margin:0 5px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:11px;font-size:13px;background:var(--control)}
+dialog [data-sheet-back]:hover{background:var(--hover)}
+dialog [data-sheet-back] svg{width:16px;height:16px}
+dialog:has([data-sheet-back]) > .flex:first-child{position:sticky;top:0;z-index:6;background:var(--sheet);box-shadow:0 -14px 0 14px var(--sheet);padding-block:5px}
+@media(max-width:570px){dialog [data-sheet-back] span{display:none}}
+/* Singular HAOS — keep the reading plane solid. Only interactive surfaces catch light. */
+body aside.shortRail>button:is([data-live-page="3"],[data-live-page="4"],[data-live-page="5"],[data-live-page="7"],[data-live-page="8"],#bizLink,#pulseLink,#innerLink):not(.active){display:none}
+body aside #clarityRail{font-size:12px;color:var(--dim);min-height:33px}
+body aside #clarityRail svg{height:15px;width:15px}
+body article>.clarityFoot{max-width:790px;display:flex;justify-content:flex-end;margin-top:8px}
+body #taskSpot:empty{display:none}
+/* Reuse the daily strip. Work in progress must not push the file actions away. */
+body #tdBar.wrap{min-height:80px;flex-wrap:nowrap;gap:6px}
+body #tdBar #tdHome{min-width:0}
+body #tdBar #tdHome span{min-width:0}
+body #tdBar #tdHint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body #tdBar #taskSpot{flex:1.75 1 0;min-width:0}
+body #tdBar #taskSpot>.continueCard{min-height:56px;margin:0;gap:8px;flex-wrap:nowrap;justify-content:flex-start;padding:7px 10px;text-align:left}
+body #tdBar #taskSpot .grow{display:grid;min-width:0;gap:1px}
+body #tdBar #taskSpot :is(b,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;display:block;line-height:1.45}
+body #tdBar #taskSpot b{font-size:14px}
+body #tdBar #taskSpot .continueLink{font-size:12px}
+body #tdBar #taskSpot:not(:empty)~button{padding:8px;min-width:36px}
+body #tdBar #taskSpot:not(:empty)~button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1000px){
+ body #tdBar #taskSpot .continueLink>span,body #tdBar #tdHome svg:last-child{display:none}
+ body #tdBar #taskSpot~button{padding-inline:8px}
+}
+@media(max-width:665px){
+ body #tdBar #taskSpot~button span,body #tdBar #taskSpot .continueLink{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body #tdBar #tdHome{padding-inline:6px}
+ body #tdBar:has(#taskSpot:not(:empty)) #tdHome{flex:0 0 auto}
+ body #tdBar:has(#taskSpot:not(:empty)) #tdHome span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+body article>#taskSpot{max-width:790px;margin-block:0 16px}
+body article>.clarityFoot .homeHistory{min-height:32px;padding:4px 6px;gap:6px;color:var(--dim);font-size:13px}
+body article>.clarityFoot .homeHistory svg{width:15px;height:15px}
+body article>.clarityFoot .homeHistory:is(:hover,:focus-visible){color:var(--mint)}
+@keyframes clarityShow{from{background-color:var(--hover)}to{background-color:transparent}}
+@keyframes clarityEdge{0%,100%{box-shadow:0 0 0 0 transparent}38%{box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 22%,transparent)}}
+@keyframes clarityWork{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ html:not(.simpleSurface) :is(#bizContent,#sdContent,#tdBody,#resumePane,#sdReview,.page.wrap)>:is(section,form,article,.sdCandidates,.sdEmpty,.tdLead,.bzHero){animation:clarityShow 190ms ease-out}
+ html:not(.simpleSurface) :is(#taskSpot,#nextAction)>.continueCard{animation:clarityEdge .62s ease-out}
+ html:not(.simpleSurface) #taskSpot.inProgress .continueMark{animation:clarityWork 2.4s ease-in-out infinite}
+ html:not(.simpleSurface) dialog[open] button:not([disabled]){transition:box-shadow .14s,background-color .14s,color .14s,border-color .14s}
+ html:not(.simpleSurface) dialog[open] button:not(.primary, [disabled]):hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 21%,transparent)}
+ html:not(.simpleSurface) dialog[open] button:active{box-shadow:inset 0 2px 8px #0002}
+}
+
+:root {
+ --bg:#111214; --panel:#1c1d20; --ink:#f6f5f2; --dim:#adaeb5; --line:#faf9f71a;
+ --hover:#ffffff0d; --mint:#f1ce92;
+ --sheet:#202125; --edge:#ffffff20; --glint:#fff4de18; --shine:#ffffff12;
+ --pool:#c08d4820; --cool:#7294aa12; --veil:#191a1dd6;
+ --control:#ffffff08; --sel:#ffffff0f; --shadow:0 10px 40px #0002;
+ --ease:cubic-bezier(.22,.8,.24,1)
+}
+body.light {
+ --bg:#f8f8f7; --panel:#fff; --ink:#202126; --dim:#5c606a; --line:#2326351b;
+ --hover:#2628340a; --mint:#8c5013;
+ --sheet:#fff; --edge:#15162420; --glint:#ffffffde; --shine:#bc85381e;
+ --pool:#f0be682e; --cool:#94b9d322; --veil:#ffffffe0;
+ --control:#ffffff72; --sel:#ffffffbf; --shadow:0 8px 28px #2f28110a,0 2px 5px #2f281107
+}
+body{min-height:100vh;-webkit-font-smoothing:antialiased}
+body main{isolation:isolate;min-height:100vh}
+body main:has(article>.hero) {
+ background:radial-gradient(ellipse 50% 265px at 38% 28%,var(--pool),transparent 94%),
+            radial-gradient(ellipse 44% 270px at 70% 37%,var(--cool),transparent 94%)
+}
+body:not(.light) main header,body.light main header{background:transparent}
+body main header{padding-inline:clamp(14px,2.35vw,40px);gap:9px;min-width:0}
+body header .grow{font-weight:480;color:var(--dim);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+body header>svg{display:none}
+body header .time{font-size:12px;letter-spacing:.005em;white-space:nowrap}
+body header :is(.quickLauncher,.haos-lang-trigger){background:var(--control);border:1px solid var(--line);border-radius:100px}
+body header :is(.quickLauncher,.haos-lang-trigger,.deviceJump,.haos-theme,.acQuickView,.bell,#railButton){height:36px;min-height:36px;color:var(--dim);white-space:nowrap;flex-shrink:0}
+body header :is(.bell,.acQuickView,.haos-theme,#railButton){width:36px;justify-content:center;padding:0;border-radius:50%}
+body header .quickLauncher kbd{background:transparent;color:var(--dim);border:none;box-shadow:none}
+body header .deviceJump:not(:hover) span{color:var(--ink)}
+body header .avatar{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 1px 1px #fff6;font-weight:600}
+body header button#railButton{display:none}
+body header .bell{border-left:none}
+@media(min-width:941px){
+ body header button#railButton{display:inline-flex}
+ html.railClosed body>aside{display:none}
+ html.railClosed body>main{margin-left:0}
+ html.railClosed #railButton{background:var(--control);border:1px solid var(--line)}
+ body:not(.light)>aside{background:linear-gradient(145deg,#1b1c1ff0,#17181bef 55%);border-color:#ffffff0d}
+ body.light>aside{background:linear-gradient(150deg,#ffffffd9,#f1f1f2b8 77%);border-color:#2025310c}
+ body>aside{inset:10px auto 10px 10px;width:calc(228px - 10px);border:1px solid var(--edge);border-radius:22px;box-shadow:inset 0 1px var(--glint),0 2px 7px #00000005;padding:0 10px 13px}
+ body>aside .logo{padding:22px 8px 29px;justify-content:center}
+ body>aside .caption{border-top-color:var(--line);padding-top:16px;letter-spacing:.09em;font-size:10.5px;text-transform:uppercase}
+ body>aside .bottom{padding-top:18px}
+ body>aside .status{padding:13px 10px 4px;border-top-color:var(--line)}
+}
+@media(min-width:941px) and (max-width:1100px){body>aside{width:182px;padding-inline:7px}body>aside .logo{padding-inline:2px}}
+body aside>button,body aside .bottom>button{
+ color:color-mix(in srgb,var(--ink) 84%,var(--dim));font-size:14px;font-weight:450;
+ border-radius:13px;gap:13px;padding:11px 13px;margin-bottom:3px;min-height:42px
+}
+body aside>button:has(.acBadge[hidden]){min-height:42px}
+body aside>button svg,body aside .bottom>button svg{width:18px;height:18px;stroke-width:1.7}
+body aside button.active{color:var(--ink)!important;background:var(--sel)!important;box-shadow:0 1px 4px #00000009,inset 0 0 0 1px var(--line);font-weight:570}
+body aside button.active>svg{color:var(--mint)}
+@media(max-height:760px) and (min-width:941px){
+ body>aside .logo{padding-block:16px 20px}
+ body aside>button,body aside .bottom>button,body aside>button:has(.acBadge[hidden]){min-height:37px;padding-block:8px}
+ body>aside .bottom{padding-top:9px}
+}
+body main article>.hero{padding-top:clamp(44px,12vh,160px);padding-bottom:clamp(26px,5.2vh,68px)}
+body main article>.hero h1{font-weight:525;font-size:clamp(29px,2.8vw,39px);letter-spacing:-.038em;line-height:1.18}
+body main .hero h1 span{color:var(--ink)!important;font-weight:600}
+body main article>.hero .composer,body.light main .hero .composer{
+ position:relative;isolation:isolate;max-width:790px;padding:16px 15px 13px;
+ margin:26px auto 16px;border-radius:26px;
+ background:linear-gradient(145deg,var(--control),transparent 76%),var(--veil);
+ border:1px solid var(--edge);box-shadow:var(--shadow),inset 0 1px var(--glint)
+}
+body main article>.hero .composer:focus-within,body.light main .hero .composer:focus-within{
+ border-color:color-mix(in srgb,var(--mint) 60%,var(--line));
+ box-shadow:var(--shadow),0 0 0 3px color-mix(in srgb,var(--mint) 10%,transparent),inset 0 1px var(--glint)
+}
+.hero .composer textarea#ask{background:none;color:var(--ink);padding:2px 9px;min-block-size:51px;margin-bottom:9px;line-height:1.55;font-size:16px}
+.hero .composer #ask::placeholder{color:var(--dim);opacity:1}
+body .hero .composeBar{gap:6px}
+body .hero .composeBar :is(button.outline,#draftShelfButton,#voiceStart,#brainStart,#brainModel){
+ border-color:transparent;background-color:transparent;border-radius:50px;color:var(--dim)
+}
+body .hero .composeBar :is(button.outline,#voiceStart){color:var(--ink)}
+body .hero .composeBar .outline{background-color:var(--hover);border:0}
+body .hero .composeBar .send{border-radius:50%;width:40px;height:40px}
+body button.primary:not(:disabled),body header .avatar{
+ background:linear-gradient(154deg,#fae0b3 5%,#e7bd79 96%);color:#271f14;
+ box-shadow:0 2px 5px #3e270d14,inset 0 1px 1px #fff7,inset 0 -1px 1px #a46a3021
+}
+body main .hero .actions{gap:8px}
+body main .hero .actions button{
+ min-height:37px;font-size:13px;letter-spacing:.001em;font-weight:470;
+ background:var(--control);border-color:var(--line);color:var(--ink);gap:8px;padding:8px 14px;border-radius:30px
+}
+body main .hero .actions button svg{color:var(--dim)!important;width:16px;height:16px;flex:none}
+@media(max-width:890px){
+ body main .hero .actions:has(.downloadsAction){align-items:stretch;grid-auto-rows:1fr}
+ body main .hero .actions button{text-wrap:balance}
+}
+body article>.hero~.wrap.grid{
+ max-width:790px;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,64px)
+}
+body article>.hero~.wrap.grid>.card{padding:0;background:transparent;box-shadow:none;border:0}
+body article>.hero~.grid>.card>.head{height:42px;padding-inline:7px 3px;border-bottom:1px solid var(--line);margin-bottom:6px}
+body article>.hero~.grid .head h2{font-size:14px;font-weight:560;letter-spacing:-.005em;color:var(--dim)}
+body article>.hero~.grid>.card>.row{border:0;padding:10px 7px;min-height:65px;margin:0;border-radius:15px;gap:13px}
+body article>.hero~.grid .row .tile{border-radius:13px;width:39px;height:39px;background:color-mix(in srgb,var(--mint) 8%,transparent)!important}
+body article>.hero~.grid .row .grow b{font-size:14px;font-weight:540}
+body article>.hero~.grid .row .grow small{font-size:12.5px;color:var(--dim);line-height:1.35;margin-top:4px}
+body article>.hero~.grid .row>svg:last-child{opacity:.5;width:15px}
+body article>.hero~#nextAction{max-width:790px}
+@media(max-height:790px){body main article>.hero{padding-block:clamp(25px,7.5vh,62px) 32px}body main .hero .composer{margin-block:20px 14px}}
+@media(max-height:680px){body main article>.hero{padding-block:22px 23px}body main .hero .composer{margin-block:15px 11px;padding-block:11px 9px}}
+@media(max-width:1190px){body main header{gap:6px}body header .time{display:none}}
+@media(max-width:810px){body main header{padding-inline:14px;gap:5px}body header .deviceJump span{display:none}body main .hero .actions{gap:6px}body main .hero .actions button{padding-inline:10px}}
+@media(max-width:710px){body article>.hero~.wrap.grid{grid-template-columns:minmax(0,1fr);gap:24px}body main .hero .composer{padding-inline:10px}body main .hero .composeBar{gap:3px}}
+@media(max-width:560px){body main header .quickLauncher :is(kbd,span){display:none}body main header .quickLauncher{min-width:34px;width:34px;padding:0;justify-content:center}}
+/* Transient layers have a stronger edge than lists. */
+body dialog[open]{
+ color:var(--ink);background:var(--sheet);border:1px solid var(--edge);border-radius:23px;
+ box-shadow:0 24px 76px #07080d29,0 4px 13px #07090d15,inset 0 1px var(--glint)
+}
+body dialog::backdrop{background:#070a1059;backdrop-filter:blur(6px)}
+@media(prefers-reduced-motion:reduce){body dialog::backdrop{backdrop-filter:none}}
+body.light dialog::backdrop{background:#181b242e}
+@supports (backdrop-filter:blur(8px)){
+ @media(prefers-reduced-motion:no-preference) and (prefers-reduced-transparency:no-preference) and (forced-colors:none) and (not (prefers-contrast:more)){
+  html:not(.simpleSurface) body main .hero .composer{
+   backdrop-filter:blur(20px) saturate(1.18)
+  }
+  html:not(.simpleSurface) body :is(.haos-language [role=menu],dialog[open]:not(:has(.page))){background:color-mix(in srgb,var(--sheet) 94%,transparent);backdrop-filter:saturate(1.18) blur(24px)}
+ }
+}
+@media(hover:hover) and (pointer:fine){
+ body aside>button:not(.active):enabled:hover,body aside .bottom>button:not(.active):enabled:hover,
+ body .hero .composeBar button:not(.primary):enabled:hover,body main header button:enabled:hover:not(.avatar),
+ body main article>.hero~.grid>.card>button.row:enabled:hover,body main .hero .actions button:enabled:hover{
+  color:var(--ink);background-color:var(--hover)
+ }
+ body main .hero .actions button:enabled:hover,body main header .quickLauncher:enabled:hover{border-color:var(--edge)}
+ body main .hero .actions button:enabled:hover svg,body aside button:enabled:hover>svg,body header button:enabled:hover>svg{color:var(--mint)!important}
+ @media(prefers-reduced-motion:no-preference) and (prefers-reduced-transparency:no-preference) and (forced-colors:none) and (not (prefers-contrast:more)){
+  html:not(.simpleSurface) body :is(aside>button,header button,.hero button,.hero~.grid>.card>button.row,button.primary,button.outline){
+   transition:background-color .16s var(--ease),border-color .18s var(--ease),color .15s var(--ease),box-shadow .22s var(--ease)
+  }
+  html:not(.simpleSurface) body :is(aside>button,header button:not(.avatar),.hero button:not(.primary),.hero~.grid>.card>button.row,button.outline):enabled:hover{
+   background-image:radial-gradient(ellipse 80px 49px at var(--ray-x,-180px) var(--ray-y,50%),var(--shine),transparent 95%)
+  }
+  html:not(.simpleSurface) body button.primary:enabled:hover{
+   background-image:radial-gradient(ellipse 80px 40px at var(--ray-x,-180px) var(--ray-y,50%),#fff5,transparent),linear-gradient(145deg,#ffe4b7,#eabf79);
+   box-shadow:0 3px 15px #c8984b30,inset 0 1px 2px #fff9
+  }
+
+  html:not(.simpleSurface) body :is(aside>button,header button,.hero button,.hero~.grid>.card>button.row,button.primary,button.outline):enabled:active{box-shadow:inset 0 0 0 1px #9e794e55,inset 0 2px 7px #24180929;transition-duration:70ms}
+  html:not(.simpleSurface) body :is(.hero .composeBar,.hero .actions,aside>button,header button,.hero~.grid .row) svg{transition:color .14s}
+
+  html:not(.simpleSurface) body .hero~.grid>.card>button.row:enabled:hover>svg:last-child{opacity:1}
+ }
+}
+body :is(button,select,summary,a[href],input):focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+html.simpleSurface body :is(.hero .composer,dialog[open],.haos-language [role=menu]){background:var(--sheet);backdrop-filter:none}
+html.simpleSurface body main:has(article>.hero){background:var(--bg)}
+html.simpleSurface body dialog::backdrop{backdrop-filter:none}
+html.simpleSurface body :is(button,.hero .composer,header,aside,.hero button svg){animation:none;transition:none}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+ body main article>.hero .composer,body.light main .hero .composer,body dialog[open]{background:var(--sheet);backdrop-filter:none}
+ body main:has(article>.hero){background:var(--bg)}
+ body dialog::backdrop{backdrop-filter:none}
+}
+@media(forced-colors:active){
+ body button:focus-visible{outline-color:Highlight}
+ body :is(button.active,button[aria-current=page],button.primary,dialog[open],.hero .composer){border:1px solid ButtonText;box-shadow:none}
+ body :is(button.active,button[aria-current=page]){outline:2px solid Highlight;outline-offset:-3px}
+}
+
+/* The file library separates actions for the whole PC from tools for a specific folder. */
+body .page .fileBar{margin:21px 0 18px;gap:9px}
+body .fileBar>button{min-height:39px;border-radius:14px;gap:9px;padding-inline:14px;font-size:13.5px}
+body .fileBar #moveHistoryLink{color:var(--dim);margin-inline-start:auto}
+body .fileBar #moveHistoryLink:hover{color:var(--ink)}
+.fileUtilities{display:flex;flex:1 1 100%;flex-wrap:wrap;gap:7px;min-width:0}
+body .fileUtilities button{font-size:13px;min-height:36px;background:transparent;border:1px solid transparent;gap:8px;color:var(--dim);padding:8px 11px;border-radius:12px}
+body .fileUtilities button svg{color:var(--mint);width:16px;height:16px}
+body .fileUtilities button:enabled:hover{background-color:var(--hover);color:var(--ink)}
+body .fileUtilities button span:empty{display:none}
+body .page:has(#entries>#pickFolderLink){display:flex;flex-direction:column}
+body .page:has(#entries>#pickFolderLink) #folderTools{margin:13px 0}
+body .page:has(#entries>#pickFolderLink) .path{color:var(--dim);font-size:13px;line-height:1.5;margin:0 12px}
+body .page #entries:has(>#pickFolderLink){margin:4px 0 0;padding:8px;border-radius:20px}
+body .page #entries>#pickFolderLink{border-radius:14px;padding:19px 16px;gap:16px;min-height:94px;border:0}
+body .page #entries>#pickFolderLink b{font-size:16px;font-weight:560}
+body .page #entries>#pickFolderLink small{margin-top:5px;line-height:1.48;font-size:13px}
+body .page #entries>#pickFolderLink .tile{width:47px;height:47px;border-radius:15px}
+body .page #entries>#pickFolderLink .tile svg{width:24px;height:24px}
+@media(max-width:820px){body .fileBar>button{padding-inline:10px;font-size:13px}body .fileBar #moveHistoryLink{margin-inline-start:0}}
+@media(max-width:570px){body .page .fileBar,.fileUtilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body .fileBar button,.fileUtilities button{white-space:normal;min-height:46px;justify-content:start;text-align:start}body .fileBar button svg,.fileUtilities button svg{flex:none}}
+
+/* Projects, session replies and the compact project rail. */
+body .page:is(.pdPage,.stPage){
+ display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;max-width:1060px;padding-top:clamp(24px,5vh,56px);column-gap:15px
+}
+body :is(.pdPage,.stPage)>*{grid-column:1/-1;min-width:0}
+body .page:is(.pdPage,.stPage)>h1{grid-column:1;grid-row:1;margin:0;letter-spacing:-.045em;font-size:31px}
+body :is(.pdPage,.stPage) .coEntry{grid-column:2;grid-row:1;justify-self:end;margin:0;min-height:37px;border:1px solid transparent;color:var(--dim);font-size:13px;gap:8px;border-radius:12px}
+body :is(.pdPage,.stPage) .coEntry svg{width:17px;height:17px}
+body :is(.pdPage,.stPage) .coEntry:hover{color:var(--ink);border-color:var(--line)}
+body .pdPage .tools.proofSession{margin:17px 0 0;gap:7px}
+body .pdPage .tools.proofSession button{padding:8px 11px;font-size:13px;min-height:35px;border-radius:11px}
+body .pdPage .tools.proofSession button:not(.outline){color:var(--dim)}
+body .pdPage .pdDesk{margin-top:21px;min-width:0;width:100%}
+body .pdPage .proofSession~.pdDesk{margin-top:12px}
+body .pdPage .pdTools{gap:9px}
+body .pdPage .pdTools label,body .pdPage .pdTools #pdSelect{border-radius:13px;background-color:var(--control)}
+body .pdPage .pdTools #pdSelect{padding-inline:11px;min-width:146px}
+body .pdPage .pdTools #pdSelect:hover{background-color:var(--sel)}
+body .pdPage .pdTools label kbd{font-size:11px;white-space:nowrap;border:0;background:transparent;color:var(--dim)}
+body .pdPage .pdTools label:focus-within{border-color:var(--mint);outline-width:1px}
+body .pdPage .pdTools label:focus-within kbd{visibility:hidden}
+body .pdPage .pdTools label:focus-within svg{color:var(--mint)}
+body .pdPage #pdAdd{border-radius:13px;gap:8px}
+.pdCountRow{margin:13px 0 10px;min-height:36px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px 12px}
+.pdCountRow[hidden],body #pdBack[hidden],#pdRail[hidden]{display:none}
+.pdCountRow[hidden]+.pdList{margin-top:17px}
+.pdCountRow .pdCount{margin:0;padding-left:3px}
+body #pdRecent{
+ max-width:100%;min-width:0;min-height:36px;margin:0;padding:7px 11px;gap:8px;color:var(--dim);font-size:13px;
+ border:1px solid var(--line);border-radius:12px;background-color:var(--control);font-weight:450;line-height:1.35
+}
+#pdRecent span{flex:none}
+#pdRecent svg{flex:none;width:16px;height:16px;color:var(--mint)}
+#pdRecent bdi{font-weight:530;max-width:min(28vw,260px);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#pdRecent svg:last-child{width:14px;height:14px;color:var(--dim)}
+body .pdGrid{gap:10px}
+body .pdGrid .pdProject{
+ border-radius:18px;min-height:84px;gap:13px;padding:15px;background:var(--control);border-color:var(--line);font-weight:450
+}
+body .pdProject .pdLabel bdi{font-size:14.5px;line-height:1.37;letter-spacing:-.007em;font-weight:550}
+body .pdProject .tile,body .pdRequest .tile{
+ width:36px;height:36px;background:var(--sel)!important;color:var(--dim)!important;border-radius:12px
+}
+body .pdProject .tile svg{width:21px;height:21px;stroke-width:1.65}
+body .pdProject[aria-current=true] .tile,body .pdProject:enabled:is(:focus-visible,:hover) .tile,body .pdRequest:enabled:is(:focus-visible,:hover) .tile{
+ color:var(--mint)!important;background:color-mix(in srgb,var(--mint) 11%,transparent)!important
+}
+body .pdGrid .pdProject[aria-current=true] small{color:var(--mint)}
+body .pdGrid .pdProject>svg:last-child,body .pdRequest>svg:last-child{opacity:.68}
+body .pdList{gap:0;border:1px solid var(--line);border-radius:19px;padding:5px;background:var(--control)}
+body :is(.pdList,.pdDetail) button.pdRequest{
+ min-height:65px;padding:11px 13px;margin:0;gap:14px;border:1px solid transparent;border-radius:14px;background:transparent;min-width:0
+}
+body .pdRequest .tile{width:32px;height:32px;border-radius:11px}
+body .pdRequest .tile svg{width:17px;height:17px}
+body .pdRequest .pdLabel bdi{font-weight:510}
+body :is(.pdRequest,.pdProject) .pdLabel small{font-weight:430;margin-top:3px;font-size:12.5px}
+body .pdGrid .pdProject:enabled:is(:hover,:focus-visible),body :is(.pdList,.pdDetail) button.pdRequest:enabled:is(:focus-visible,:hover),body #pdRecent:enabled:is(:hover,:focus-visible){
+ border-color:var(--line);background-color:var(--sel)
+}
+body :is(.pdProject,.pdRequest):enabled:is(:hover,:focus-visible)>svg:last-child{opacity:1;color:var(--mint)}
+body .pdPage :is(.quietPanel.project,.quietPanel.requests){
+ min-height:clamp(290px,55vh,510px);background:radial-gradient(ellipse 42% 58% at 50% 37%,var(--pool),transparent 90%);border:0;border-radius:28px;margin-top:12px
+}
+body .pdPage .quietPanel h2{font-weight:550;font-size:clamp(20px,2.1vw,25px)}
+body .pdPage .quietPanel p{margin:10px 0 20px}
+body .pdPage .quietPanel button{min-height:42px;padding:9px 17px}
+body .pdPage .quietPanel .quietPaper{animation-duration:3.2s;animation-iteration-count:1}
+html.simpleSurface body .quietPaper{animation:none}
+body dialog:has(.pdAnswer){width:min(760px,94vw)}
+body dialog .pdAnswer #pdBack{margin:10px 0 12px;display:inline-flex;gap:7px;color:var(--dim);font-size:13px;padding:7px 9px}
+#pdBack svg,.pdAnswer .pdBar svg{width:16px;height:16px;flex:none}
+body dialog .pdAnswer .proofRequest{line-height:1.55;margin:8px 0 14px}
+body dialog .pdAnswer .pre{max-height:48vh;overflow-wrap:anywhere;white-space:pre-wrap}
+body dialog .pdAnswer>h3{overflow-wrap:anywhere}
+body dialog .pdBar{gap:9px;margin-top:18px;justify-content:end}
+body dialog .pdBar button{min-height:39px;font-size:13.5px;margin:0;padding:8px 12px;width:auto;gap:7px;line-height:1.38}
+body dialog .pdAnswer .pdBar button:first-child{margin-right:auto;color:var(--dim)}
+body dialog .pdDetail>.pdCount{margin-bottom:7px}
+body dialog .pdDetail>.pdRequest{min-height:57px;padding:9px 10px}
+body dialog .pdDetail>.pdBar{border-top:1px solid var(--line);padding-top:15px;margin-top:14px}
+body dialog .pdDetail .pdNotice{padding:10px 13px;border-radius:12px;color:var(--ink);background:color-mix(in srgb,var(--mint) 8%,transparent);margin-block:12px}
+body dialog .pdDetail>.tmPanel{border-radius:16px;border-color:var(--line);background:var(--control);padding:13px}
+body dialog .pdDetail>.tmPanel .tmJob{border-color:transparent;background:transparent}
+body dialog .pdDetail>.tmPanel .tmJob:hover{border-color:var(--line);background:var(--sel)}
+body dialog .pdDetail>.tmPanel .tmBrief{overflow-wrap:anywhere}
+body dialog .pdDetail>.tmPanel .tmJob strong{overflow-wrap:anywhere}
+body dialog .pdDetail>.tmPanel .tmJob div{min-width:0}
+body dialog .pdDetail>.tmPanel .tmTitle button{min-height:34px}
+body dialog:has(.pdDetail,#pdForm,.pdAnswer){border-radius:22px}
+body aside>.pdRailHead{display:flex;gap:4px;padding:10px 6px 5px 9px;margin-top:12px;flex:none}
+body aside .pdRailHead button{margin:0;color:var(--dim);display:flex;align-items:center;border-radius:9px;height:31px}
+body aside .pdRailHead .pdFold{font:inherit;letter-spacing:inherit;text-transform:inherit;padding:6px 5px;gap:7px}
+body aside .pdRailHead .pdRailAdd{padding:7px;width:31px;justify-content:center}
+body aside .pdRailHead button:hover{color:var(--ink)}
+.pdRailHead .pdFold svg{width:14px;height:14px}
+.pdRailHead .pdFold[aria-expanded=false] svg{transform:rotate(-90deg)}
+body aside #pdRail{
+ flex:0 1 auto;overflow-y:auto;overflow-x:hidden;min-height:38px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;
+ overscroll-behavior-y:contain;scroll-padding-block:2px
+}
+body aside #pdRail button{
+ background-color:transparent;gap:12px;min-height:36px;margin:0;padding:8px 13px;font-size:13px;line-height:1.28;
+ color:var(--dim);font-weight:450;border-radius:11px;text-align:start;min-width:0
+}
+body aside #pdRail button svg{height:16px;width:16px;flex:none;stroke-width:1.7}
+body aside #pdRail button bdi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body aside #pdRail button:is([aria-current=true],:hover,:focus-visible){color:var(--ink)}
+body aside #pdRail button[aria-current=true] svg{color:var(--mint)}
+body aside #pdRail button:hover{background-color:var(--hover)}
+body aside #pdRail button:focus-visible{outline-offset:-2px}
+body aside .bottom{flex:none}
+@media(max-height:890px){
+ body aside .logo{padding-block:15px 17px}
+ body aside>button,body aside .bottom>button{min-height:37px;padding-block:8px}
+ body aside .pdRailHead{margin-top:6px;padding-block:6px 3px}
+ body aside .bottom{padding-top:8px}
+ body aside .status{padding-block:11px 3px;margin-top:6px}
+}
+@media(max-height:710px){
+ body aside .logo{padding-block:12px 13px}
+ body aside>button,body aside .bottom>button{min-height:34px;padding-block:6px;margin-bottom:1px}
+}
+@media(max-width:1010px){
+ body .pdPage .pdTools kbd{display:none}
+ body .pdPage .pdTools label{flex-basis:140px}
+ body .pdPage .pdTools #pdSelect{font-size:13px}
+}
+@media(max-width:660px){
+ body :is(.pdPage,.stPage) .coEntry{grid-column:1/-1;grid-row:2;justify-self:start;margin-top:8px}
+ body .pdPage .pdTools label{flex-basis:100%}
+ body .pdPage .pdTools #pdSelect{flex:1;min-width:0}
+ body .pdPage .tools.proofSession .grow{flex-basis:100%}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) and (prefers-reduced-transparency:no-preference) and (forced-colors:none) and (not (prefers-contrast:more)){
+ html:not(.simpleSurface) :is(.pdProject,.pdRequest) :is(.tile,svg),html:not(.simpleSurface) .pdRailHead .pdFold svg{transition:color .18s,background-color .18s,transform .2s var(--ease)}
+ html:not(.simpleSurface) body :is(.pdProject,.pdRequest,#pdRecent,#pdRail button):enabled:hover{background-image:radial-gradient(ellipse 112px 62px at var(--ray-x,-180px) var(--ray-y,50%),var(--shine),transparent)}
+
+}
+@media(forced-colors:active){
+ body :is(.pdProject,.pdRequest,#pdRecent){border:1px solid ButtonText}
+ body aside #pdRail button[aria-current=true],body .pdProject[aria-current=true]{outline:2px solid Highlight;outline-offset:-3px}
+}
+
+/* Agents — the active draft and starting a new task are separate actions. */
+body .stPage .stHead{
+ margin:20px 0 13px;gap:4px;align-items:center;display:flex;
+ border:0;background:transparent
+}
+.stPage :is(#teamScope,.stSpacer){flex:1 1 300px;min-width:0;gap:6px;flex-wrap:nowrap}
+body .stPage #teamScope label{
+ flex:0 1 256px;min-width:120px;gap:8px;padding:0 10px;
+ background-color:var(--control);border-radius:12px;border:1px solid var(--line)
+}
+body .stPage #teamScope label:hover{background-color:var(--sel)}
+body .stPage #teamProject{flex:1;min-width:0;max-width:none;padding:5px 4px 5px 0;cursor:pointer}
+body .stPage .stHead button{
+ flex:none;min-height:37px;border:1px solid transparent;gap:7px;border-radius:12px;
+ padding:7px 11px;color:var(--dim);background-color:transparent;font-size:13px;white-space:nowrap
+}
+body .stPage .stHead button:is(:hover,:focus-visible){background-color:var(--sel);color:var(--ink);border-color:var(--line)}
+body .stHead button:is(:hover,:focus-visible) svg{color:var(--mint)}
+body .stPage .stHead svg{height:16px;width:16px}
+.stPage :is(.stHead,.stGrid)[aria-busy=true]{opacity:.72}
+body .stPage #memDeck{margin:0}
+body .stPage :is(.memNote,.memWelcome,.memLead){
+ display:flex;align-items:center;gap:14px;min-width:0;width:100%;
+ font-size:13px;line-height:1.46;border-radius:18px;padding:15px 17px;
+ border:1px solid var(--line);background:var(--control);color:var(--dim)
+}
+body .stPage .memLead{
+ background:linear-gradient(107deg,color-mix(in srgb,var(--mint) 6%,var(--panel)),var(--panel) 55%);
+ color:var(--ink);flex-wrap:nowrap;min-height:84px;gap:12px;box-shadow:inset 0 1px var(--glint),0 4px 18px #00000004
+}
+body .stPage .memLead>div{flex:1;min-width:0}
+body .stPage .memLead strong{font-size:15px;line-height:1.42;font-weight:560;letter-spacing:-.01em}
+body .stPage .memLead small{margin:3px 0 0;font-size:12.5px;color:var(--dim)}
+body .stPage .memLead .memGlyph{flex:none}
+body .memLead .memGlyph svg{width:21px;height:21px}
+body .stPage #memDeck button{min-height:37px;gap:8px;font-size:13px;padding:8px 13px;border-radius:12px;flex:none;margin:0}
+body .stPage #memDeck button.primary{min-height:39px;padding-inline:16px}
+.stPage #memDeck button[aria-busy=true],.memRow button[aria-busy=true]{cursor:progress;opacity:.7}
+body .stPage #memDeck svg{flex:none}
+body .stPage #memDeck button svg{width:16px;height:16px}
+body .stPage #memDeck #memHistory{color:var(--dim);padding-inline:10px;border-color:transparent;background-color:transparent}
+body .stPage #memDeck #memHistory:is(:hover,:focus-visible){color:var(--ink);border-color:var(--line);background-color:var(--sel)}
+#memHistory span{font-size:12px;font-variant-numeric:tabular-nums}
+body .stPage :is(.memNote,.memWelcome){height:auto;min-height:58px;gap:10px;padding:9px 13px 9px 16px}
+body .stPage :is(.memNote,.memWelcome)>svg{width:18px;height:18px;color:var(--mint)}
+body .stPage :is(.memNote,.memWelcome) span{min-width:0;flex:1}
+.stPage #memDeck>.err{display:block;margin-top:6px}
+body .stPage .stStart{font-size:15px;line-height:1.4;font-weight:560;letter-spacing:-.015em;color:var(--ink);margin:24px 0 12px 1px}
+body .stPage .stGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body .stPage .stGrid .stCard{
+ min-width:0;min-height:86px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;
+ grid-template-columns:38px minmax(0,1fr) 15px;gap:13px;line-height:1.4;overflow-wrap:anywhere;
+ background:var(--control);color:var(--ink);font-weight:450;align-items:center
+}
+body .stPage .stGrid .stIcon{
+ width:38px;height:38px;color:var(--mint);background:color-mix(in srgb,var(--mint) 8%,var(--panel));
+ border:1px solid color-mix(in srgb,var(--mint) 7%,transparent);border-radius:13px;box-shadow:inset 0 1px var(--glint)
+}
+body .stPage .stIcon svg{width:20px;height:20px;stroke-width:1.65}
+body .stPage .stCard b{font-size:15px;line-height:1.38;font-weight:555;letter-spacing:-.012em}
+body .stPage .stCard small{color:var(--dim);font-size:13px;line-height:1.4;margin-top:3px}
+body .stPage .stGrid .stCard>svg{width:15px;height:15px;color:var(--dim);opacity:.75}
+body .stPage .stGrid .stCard:is(:hover,:focus-visible){background-color:var(--sel);border-color:var(--edge);box-shadow:inset 0 1px var(--glint)}
+body .stPage .stGrid .stCard:is(:hover,:focus-visible) .stIcon{background-color:color-mix(in srgb,var(--mint) 15%,var(--panel))}
+body .stPage .stGrid .stCard:is(:hover,:focus-visible)>svg{color:var(--mint);opacity:1}
+body .stPage .stGrid .stCreate .stIcon{color:var(--dim);background:transparent;border:1px dashed var(--edge);box-shadow:none}
+body .stPage .stGrid .stCreate:is(:hover,:focus-visible) .stIcon{color:var(--mint)}
+body :is(#tmEditor,.memHistory,#stPanel) :is(input,textarea,select){border-radius:12px}
+body dialog .tmInfo>svg{color:var(--dim)}
+body dialog #tmEditor .tmInfo{align-items:flex-start}
+body dialog #tmEditor .tmInfo small{line-height:1.52}
+body dialog #tmEditor .tmInfo svg{margin-top:2px}
+body dialog .teamForm #tmInputs{min-width:0}
+body dialog .teamForm .tmTabs button{white-space:nowrap;min-width:0}
+body dialog .teamForm .tmTabs bdi{max-width:100%;min-width:0}
+body dialog .teamForm .tmTabs:has(>button:only-child){background:none;display:block;padding:0}
+body dialog .teamForm .tmTabs button:only-child{padding:0;min-height:25px;box-shadow:none;background:transparent;opacity:1;color:var(--dim);cursor:default}
+body dialog #memBar{border-top:0;margin:0;padding:4px 0 10px;gap:5px}
+body dialog #memBar>span{min-height:32px}
+body dialog #memBar button,body dialog #memBar #tmPass{border-radius:10px;background:transparent;color:var(--dim);box-shadow:none;font-size:12.5px}
+body dialog #memBar button:is(:hover,:focus-visible,[aria-expanded=true]),body dialog #memBar #tmPass:is(:hover,:focus-visible,[aria-expanded=true]){
+ color:var(--ink);background-color:var(--hover);box-shadow:none
+}
+body dialog #memBar button:is(:hover,:focus-visible,[aria-expanded=true]) svg{color:var(--mint)}
+body dialog #tmLink #tmContext{margin:0;border-radius:9px;height:32px;gap:7px;font-size:12.5px;padding:5px 7px;color:var(--dim)}
+body dialog #tmLink #tmContext svg:first-child{color:var(--mint)}
+body dialog #tmLink #tmContext:is(:hover,:focus-visible){background:var(--hover);color:var(--ink)}
+body dialog #tmLink{margin:7px 0 10px;min-width:0}
+body dialog #tmLink #tmContext bdi{min-width:0}
+body dialog #stPanel .stTabs{border-radius:14px}
+body dialog #stPanel .stTabs button{border-radius:11px}
+body dialog #stPanel [aria-pressed=true]:is([data-sttab]){background:var(--panel);color:var(--ink);box-shadow:0 2px 5px #0001,inset 0 0 0 1px var(--line)}
+body .memHistory{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+body .memToolsTop{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+body .memHistory .memFind{
+ min-width:0;display:flex;align-items:center;background:var(--control);color:var(--dim);border:1px solid var(--line);
+ gap:8px;min-height:42px;padding-inline:12px;margin:0;border-radius:13px
+}
+body .memHistory .memFind:focus-within{outline:1px solid var(--mint);outline-offset:0}
+body .memHistory .memFind:focus-within svg{color:var(--mint)}
+body .memHistory .memFind>svg{flex:none;width:17px;height:17px}
+body .memHistory .memFind #memSearch{min-width:0;flex:1;height:38px;outline:none;box-shadow:none;border:0;border-radius:0;background:transparent;padding:5px 0}
+body .memHistory #memNew{font-size:13px;min-height:42px;border-radius:13px;padding-inline:13px}
+body .memHistory .memFilters{display:flex;flex-wrap:nowrap;gap:8px}
+body .memHistory .memFilters>*{flex:1;min-width:0;height:37px;font-size:13px}
+body .memHistory .memFilters :is(#memFilter,#memStage,.tmHistoryScope){border-radius:11px;margin:0;background-color:var(--control);padding-inline:10px}
+body .memHistory .memFilters :is(#memFilter,#memStage,.tmHistoryScope):hover{background-color:var(--hover)}
+body .memHistory .memFilters #tmHistoryProject{flex:1;width:100%;min-width:0;max-width:none;padding:5px 2px;height:34px}
+body .memHistory .memFilters #memReset{flex:none;gap:6px;padding:6px 10px;color:var(--dim)}
+body .memHistory .memFilters #memReset:disabled{opacity:.62;pointer-events:none}
+body .memHistory .memFilters #memReset svg{width:15px;height:15px}
+body .memHistory #memList{max-height:min(466px,49dvh);padding:0 2px;scrollbar-gutter:auto;overscroll-behavior:contain;scroll-padding:4px}
+body .memHistory #memList .memRow{
+ border:0;position:relative;gap:10px;padding:9px 8px;min-height:67px;border-radius:13px;min-width:0
+}
+body .memHistory .memRow:is(:hover,:focus-within){background:var(--hover)}
+body .memHistory .memGlyph{width:36px;height:36px;flex-shrink:0;background:var(--control);color:var(--mint);border-radius:12px;border:1px solid var(--line)}
+body .memHistory .memGlyph svg{width:18px;height:18px;stroke-width:1.75}
+body .memHistory .memRow .memText{width:100%;margin:0;min-width:0;line-height:1.33}
+body .memHistory .memText strong{font-size:14px}
+body .memHistory .memRow .memResume{gap:5px;color:var(--dim);border:0;background:none;font-size:12.5px;height:34px;padding:7px 8px}
+body .memHistory .memRow .memResume svg{width:14px;height:14px}
+body .memHistory .memRow :is(.memResume,[data-actions]):is(:hover,:focus-visible,[aria-expanded=true]){background-color:var(--sel);color:var(--mint)}
+body .memHistory .memActions{background:var(--control);border:1px solid var(--line);border-radius:14px;margin:3px 0 8px;min-width:0;padding:10px 12px}
+body .memHistory .memActions span{white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+body .memHistory .memActions bdi{font-weight:580}
+body .memHistory .memTools{margin-top:1px;padding:12px 3px 0;border-top:1px solid var(--line);gap:8px 14px}
+body .memHistory .memTools small{color:var(--dim);font-size:12px;line-height:1.45}
+body .memHistory .memTools svg{color:var(--dim);flex:none}
+body .memHistory .memTools #memCount{margin-left:auto}
+body .memHistory #memMore{display:flex;justify-content:center;min-height:36px;width:100%;color:var(--mint);margin:5px 0;border-radius:12px;font-size:13px}
+body .memHistory #memMore:focus-visible{outline-offset:-2px}
+body .memHistory .memBlank{height:auto;min-height:165px;padding:18px;text-align:center;gap:8px}
+@media(max-width:1110px){
+ body .stPage .stGrid .stCard{gap:11px;padding:12px;min-height:82px;grid-template-columns:34px minmax(0,1fr) 14px}
+ body .stPage .stGrid .stIcon{width:34px;height:34px;border-radius:11px}
+ body .stPage .stGrid .stCard small{font-size:12.5px}
+ body .stPage .stHead button{padding-inline:8px}
+ body .stPage .stHead #teamScope{flex:1 1 255px}
+}
+@media(max-height:725px){
+ body .stPage .stHead{margin:13px 0 10px}
+ body .stPage .stGrid{gap:8px}
+ body .stPage .stGrid .stCard{padding-block:10px;min-height:75px}
+ body .stPage .stStart{margin:16px 0 9px}
+ body .stPage .memLead{min-height:70px;padding-block:10px}
+}
+@media(max-width:700px){
+ body .stPage .memLead{flex-wrap:wrap}
+ body .stPage .memLead>div{min-width:55%}
+ body .stPage .stHead #teamScope{flex-basis:100%}
+ body .memHistory .memFilters{flex-wrap:wrap}
+ body .memHistory .memFilters>*{flex:1 1 145px}
+}
+@media(max-width:620px){
+ body .stPage .stGrid{grid-template-columns:minmax(0,1fr)}
+ body .memHistory .memFilters #memReset{margin-left:auto}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) and (prefers-reduced-transparency:no-preference) and (forced-colors:none) and (not (prefers-contrast:more)){
+ html:not(.simpleSurface) .stPage .stCard :is(.stIcon,svg){transition:background-color .18s,color .18s}
+ html:not(.simpleSurface) body :is(.stCard,.memText):enabled:hover{background-image:radial-gradient(ellipse 114px 70px at var(--ray-x,-180px) var(--ray-y,50%),var(--shine),transparent)}
+
+}
+@media(forced-colors:active){
+ body .stPage .stGrid button.stCard,body .stPage #teamScope label,body .memHistory .memFind,body .memHistory .tmHistoryScope{border-color:ButtonText}
+ body dialog :is(.stTabs,.tmTabs) button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+ body .memHistory .memRow:hover{outline:1px solid Highlight;outline-offset:-2px}
+}
+
+/* Cross-device work. Keep the list still while searching, and editor controls attached to the prompt. */
+body dialog[open]:has(#coRoot){width:min(704px,94vw);max-height:94dvh;padding:22px 25px;border-radius:23px}
+#coRoot{justify-items:stretch;grid-template-columns:minmax(0,1fr);gap:13px;color:var(--ink)}
+#coRoot [hidden],#coError:empty{display:none!important}
+#coRoot button{width:auto;margin:0;gap:8px;min-height:38px;border-radius:12px;line-height:1.35}
+#coRoot :is(button:focus-visible,summary:focus-visible,.coText:focus-visible){outline:2px solid var(--mint);outline-offset:-2px}
+#coRoot svg{width:17px;height:17px;flex:none}
+#coRoot :is(.coTools,.coTools small,.coActions,.coWarning,.coNote,summary){display:flex;gap:9px;align-items:center}
+#coRoot .coTools small{margin-inline-end:auto;min-width:0;overflow:hidden;display:block;text-overflow:ellipsis;white-space:nowrap}
+#coRoot .coTools small:last-child{margin-inline:0 2px}
+#coRoot .coTools small svg{vertical-align:-4px;margin-right:7px}
+#coRoot .coTools button{white-space:nowrap}
+#coRoot .coTools button:not(.primary){border-color:transparent;background:transparent;color:var(--dim)}
+#coRoot .coTools button[data-cont=refresh]{width:38px;padding:0;justify-content:center}
+#coRoot .coTools button[data-cont=back]{margin-right:auto;padding-inline:6px 10px}
+#coRoot .coTools button:not(.primary):enabled:hover{background:var(--hover);color:var(--ink)}
+#coRoot .coFilters{display:grid;grid-template-columns:1.4fr minmax(155px,1fr);gap:10px}
+#coRoot .coFilters label{margin:0;height:42px;display:flex;gap:8px;align-items:center;min-width:0;color:var(--dim);padding:0 13px;border:1px solid var(--edge);background:var(--control);border-radius:13px}
+#coRoot .coFilters label:focus-within{outline:2px solid var(--mint);outline-offset:-1px}
+#coRoot .coFilters :is(input,select){border:0;width:100%;min-width:0;flex:1;margin:0;min-height:0;height:38px;padding:0;background:transparent;box-shadow:none;outline:none;color:var(--ink);font:inherit;text-overflow:ellipsis}
+#coRoot .coFilters option{background:var(--sheet);color:var(--ink)}
+#coCount,#coLength{font-size:12px;font-variant-numeric:tabular-nums}
+#coRoot #coList{display:flex;flex-direction:column;align-items:stretch;gap:2px;height:clamp(148px,100dvh - 336px,410px);overflow:auto;overscroll-behavior:contain;scroll-padding:5px;scrollbar-width:thin}
+#coRoot .coRow{display:grid;align-items:center;grid-template-columns:36px minmax(0,1fr) auto 16px;gap:12px;justify-items:stretch;width:100%;text-align:left;min-height:62px;flex:none;background:transparent;color:var(--ink);border:1px solid transparent;box-shadow:none;padding:9px;border-radius:14px;transform:none}
+#coRoot .coRow:enabled:hover,#coRoot .coRow:focus-visible{background-color:var(--hover)}
+#coRoot .coRow:enabled:active{background-color:var(--pool)}
+#coRoot .coGlyph{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;color:var(--dim);background:var(--hover);border:1px solid var(--line)}
+#coRoot .coRow:enabled:hover .coGlyph{color:var(--mint);background:var(--pool)}
+#coRoot .coName{display:grid;gap:2px;min-width:0}
+#coRoot .coName>*{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left}
+#coRoot .coName b{font-size:14px;font-weight:550}
+#coRoot .coName small,#coRoot time,#coRoot .coRow>svg{font-size:12px;color:var(--dim)}
+#coRoot time{font-variant-numeric:tabular-nums;white-space:nowrap}
+#coRoot .coRow>svg{width:15px}
+#coRoot button[data-cont=more]{margin:10px auto}
+#coRoot details{padding:0;border:none;background:none}
+#coRoot .coSettings{border-top:1px solid var(--line);padding-top:9px}
+#coRoot summary{color:var(--dim);font-size:13px;padding:9px 5px;list-style:none;margin:0;border-radius:10px;cursor:pointer}
+#coRoot summary:hover{color:var(--ink);background:var(--hover)}
+#coRoot summary svg:last-child{margin-left:auto}
+#coRoot details[open]>summary svg:last-child{transform:rotate(180deg)}
+#coRoot .coSettings p{margin:6px 4px 14px}
+#coRoot .coActions{flex-wrap:wrap;justify-content:flex-end}
+#coRoot :is([data-cont=erase],[data-cont=remove],[data-cont=discard]){color:var(--mint)}
+#coRoot :is(.coWelcome,.coEmpty){display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 15px;text-align:center;margin:auto}
+#coRoot :is(.coWelcome,.coEmpty)>svg{height:48px;width:48px;padding:12px;background:var(--pool);color:var(--mint);border-radius:16px}
+#coRoot :is(.coWelcome,.coEmpty) strong{font-size:19px;line-height:1.35;letter-spacing:-.02em}
+#coRoot :is(.coWelcome,.coEmpty) p{max-width:395px;text-wrap:balance}
+#coRoot .coWelcome button{margin-top:4px}
+#coRoot .coField{display:grid;gap:7px;color:var(--ink);font-size:13px;font-weight:530;margin:0}
+#coRoot .coField>span{display:flex;align-items:center;justify-content:space-between}
+#coRoot .coField :is(textarea,input){background:var(--control);border:1px solid var(--edge);padding:11px 14px;line-height:1.5;min-width:0;font-size:14px;font-weight:400;color:var(--ink);border-radius:14px;margin:0}
+#coRoot .coField textarea{min-height:112px;max-height:38dvh;resize:vertical}
+#coRoot .coText{font-size:13px;color:var(--dim);margin-top:8px;border-color:var(--line);word-break:break-word;white-space:pre-wrap}
+#coRoot #coHelp{margin:-4px 0 4px;max-width:580px}
+#coRoot :is(.coWarning,#coError,#coLeave){color:var(--mint);font-size:13px;background:var(--pool);border-radius:13px;padding:10px 13px}
+#coRoot #coLeave{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#coRoot #coLeave strong{font-size:14px;font-weight:530}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (prefers-reduced-transparency:no-preference) and (forced-colors:none) and (not (prefers-contrast:more)){
+ html:not(.simpleSurface) #coRoot .coRow:enabled:hover{background-image:radial-gradient(ellipse 115px 72px at var(--ray-x,-180px) var(--ray-y,50%),var(--shine),transparent)}
+ html:not(.simpleSurface) #coRoot .coGlyph{transition:transform .24s var(--ease),background-color .18s,color .18s}
+
+}
+@media(max-width:570px){
+ body dialog[open]:has(#coRoot){padding:16px}
+ #coRoot .coFilters{grid-template-columns:1fr}
+ #coRoot .coRow{grid-template-columns:34px minmax(0,1fr) 15px;gap:9px}
+ #coRoot .coRow time{display:none}
+ #coRoot .coTools{gap:5px}
+ #coRoot .coActions button{flex:1 1 155px}
+ #coRoot #coList{height:clamp(140px,100dvh - 370px,410px)}
+}
+@media(forced-colors:active){
+ #coRoot .coRow:enabled:hover{border-color:Highlight}
+ #coRoot .coFilters label:focus-within{outline-color:Highlight}
+}
+
+/* Keep the search field and its icon on one surface, including the system dark palette. */
+body dialog #coRoot .coFilters :is(#coScope,#coSearch){background:transparent!important;box-shadow:none!important}
+#coRoot:has(.coWarning) #coList{height:clamp(130px,100dvh - 402px,355px)}
+
+/* Keep controls, icons and text on the same pixel grid throughout an interaction. */
+@media (forced-colors:none){
+ body .hero .actions button:enabled:hover{box-shadow:inset 0 1px var(--glint),0 2px 12px #0000000a}
+ body :is(.hero .actions button,button.primary,button.outline,.hero .composer button):enabled:active{box-shadow:inset 0 0 0 1px #9e794e55,inset 0 3px 9px #24180936}
+}
+
+/* Matches in local requests and tasks. No changes to the underlying text. */
+body :is(.pdRequest,.pdAnswer,.memRow) mark{color:inherit;background:color-mix(in srgb,var(--mint) 23%,transparent);border-radius:3px}
+body .pdAnswer mark[aria-current=true]{background:var(--mint);color:var(--bg);outline:1px solid var(--mint)}
+body .pdRequest .pdExcerpt{display:flex;gap:7px;margin-top:5px;align-items:baseline;min-width:0}
+body .pdRequest .pdExcerpt>span{font-size:12px;color:var(--mint);flex:none}
+body .pdRequest .pdExcerpt bdi{font-size:13px;font-weight:425;white-space:normal;overflow-wrap:anywhere;line-height:1.5;color:var(--dim)}
+body .pdAnswer .pdWithin:not([hidden]){display:flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:5px 7px 5px 14px;position:sticky;top:0;z-index:2;margin:8px 0 13px}
+body .pdAnswer .pdWithin[hidden]{display:none}
+body .pdWithin svg{color:var(--dim);width:16px;height:16px;flex:none}
+body .pdWithin small{color:var(--dim);white-space:nowrap;flex:none;font-size:12px;font-variant-numeric:tabular-nums}
+body .pdWithin #pdReplyQuery{min-width:0;flex:1;border:0;background:none;font-size:14px;box-shadow:none;outline:0;padding:6px;margin:0}
+body .pdAnswer .pdWithin:focus-within{outline:1px solid var(--mint)}
+body .pdAnswer .pdWithin button{display:grid;place-items:center;flex:none;width:32px;min-height:32px;height:32px;padding:0;margin:0}
+body .pdAnswer .pdWithin button:disabled{opacity:.42;cursor:default}
+@media(forced-colors:active){
+ body :is(.pdRequest,.pdAnswer,.memRow) mark{outline:1px dotted Highlight}
+ body .pdAnswer mark[aria-current=true]{outline:2px solid Highlight}
+}
+
+body dialog .pdAnswer #pdBack[hidden]{display:none}
+body .memHistory .memText mark{font-weight:inherit}
+body dialog .memHistory button#memToProject{display:flex;align-items:center;font-size:13px;color:var(--dim);width:fit-content;max-width:100%;gap:6px;margin:0;padding:5px 8px;min-height:30px}
+body .memHistory #memToProject bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .memHistory #memToProject svg{flex:none;width:15px;height:15px}
+
+/* Keyboard and touch access to the narrow navigation drawer. */
+#drawerClose{display:none}
+#drawerShade{position:fixed;inset:0;z-index:21;background:#08090c77;touch-action:none}
+@media(max-width:940px){
+ body>aside.open{width:min(276px,88vw);z-index:22;box-shadow:6px 0 32px #0001;overscroll-behavior:contain;scroll-padding-block:70px 16px;scrollbar-width:thin;isolation:isolate;background:var(--panel)}
+ body>aside.open .logo{display:flex;gap:10px;align-items:center;padding:16px 6px;min-height:68px;position:sticky;top:0;background:var(--panel);z-index:2}
+ body>aside.open .logo .haos-type{max-width:calc(100% - 90px)}
+ body>aside.open #drawerClose{padding:0;margin:0 0 0 auto;flex:0 0 35px;justify-content:center;display:inline-flex;width:35px;height:35px;align-items:center;color:var(--dim);border-radius:50%}
+ body>aside.open #drawerClose svg{width:17px;height:17px}
+ body>aside.open #drawerClose:hover{color:var(--ink);background:var(--control)}
+ body>aside.open button:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+ body>aside.open button{flex-shrink:0}
+}
+@media(max-width:560px){
+ body main header .grow{visibility:hidden}
+ body main header{gap:clamp(4px,1.5vw,8px);padding-inline:10px}
+}
+@media(forced-colors:active){
+ #drawerShade{background:transparent}
+ body>aside.open{border-right:1px solid CanvasText}
+}
+
+/* Leave the project picker and sync settings within reach at laptop zoom.
+   Only the list should scroll until the settings are expanded. */
+@media(max-height:650px){
+ body dialog[open]:has(#coList):not(:has(.coSettings[open])){
+  display:flex;flex-direction:column;height:94dvh;padding:12px 16px
+ }
+ body dialog[open]:has(#coList)>.flex{flex:none;margin-bottom:8px;min-height:33px}
+ body dialog[open]:has(#coList)>.flex h2{margin:0}
+ body dialog[open]:has(#coList):not(:has(.coSettings[open])) #coRoot{
+  display:flex;flex:1 1 auto;min-height:0;flex-direction:column;align-items:stretch;gap:9px
+ }
+ #coRoot:has(#coList):not(:has(.coSettings[open]))>:not(#coList){flex:none}
+ body dialog[open] #coRoot:has(.coSettings:not([open])) #coList{height:auto;min-height:100px;flex:1 1 auto}
+ #coRoot .coSettings>summary{margin:0;min-height:34px}
+ #coRoot .coField textarea{min-height:94px;max-height:32dvh}
+ #coRoot:has(#coPrompt){gap:10px}
+ #coRoot .coField :is(textarea,input){padding:9px 12px}
+}
+@media(min-width:475px) and (max-width:660px) and (max-height:650px){
+ #coRoot .coFilters{grid-template-columns:minmax(0,1.6fr) minmax(128px,1fr);gap:8px}
+ #coRoot .coFilters label{gap:6px;padding-inline:9px}
+ #coRoot .coFilters label>svg{display:none}
+}
+
+body .memHistory .memFilters :is(#memFilter,#memStage,#tmHistoryProject){text-overflow:ellipsis;white-space:nowrap}
+body .memHistory .memFilters #memStage{font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+ body .memHistory .memFilters:has(.tmHistoryScope){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .memHistory .memFilters .tmHistoryScope{width:100%}
+ body .memHistory .memFilters:has(.tmHistoryScope) #memReset{justify-self:end}
+}
+
+/* Preserve access to the last toolbar button when both folder jobs are
+   running. Compact widths depend on the viewport, never on hover or job state. */
+@media(max-width:650px){
+ body main header:not(:has(.webBeta)),body main header:has(#pcActivity){padding-inline:10px;gap:4px}
+ body main header:not(:has(.webBeta)) .avatar{flex:none}
+ body main header:not(:has(.webBeta)) #pcActivity{width:110px;padding-inline:7px}
+}
+@media(max-width:600px){
+ body main header:not(:has(.webBeta)) #pcActivity{width:36px;min-height:36px;padding:0;justify-content:center}
+ body main header:not(:has(.webBeta)) #pcActivity>span{display:none}
+}
+@media(max-width:532px){
+ body main header:not(:has(.webBeta)),body main header:has(#pcActivity){padding-inline:7px;gap:3px;--tool:34px}
+ body main header:not(:has(.webBeta))>button:not(.menu),
+ body main header:not(:has(.webBeta)) :is(#pcActivity,#usageActivity,.bell,.acQuickView,.haos-theme){
+  padding-inline:0;width:var(--tool);min-width:var(--tool);flex:none;justify-content:center
+ }
+ body main header:not(:has(.webBeta)) .menu{gap:5px;padding:0 3px;min-height:36px;align-items:center}
+ body main header:not(:has(.webBeta)) .menu .lens{width:24px;height:24px}
+ body main header:not(:has(.webBeta)) .haos-lang-trigger{padding-inline:3px;gap:2px}
+}
+@media(max-width:463px){
+ body main header:not(:has(.webBeta)),body main header:has(#pcActivity){
+  --tool:clamp(25px,calc((100vw - 62px) / 11),34px);gap:2px;padding-inline:6px
+ }
+ body main header:not(:has(.webBeta)) .menu .lens{display:none}
+ body main header:not(:has(.webBeta)) .menu{width:var(--tool);min-width:var(--tool);flex:none;justify-content:center}
+ body main header:not(:has(.webBeta))>.avatar{width:var(--tool);height:var(--tool);min-height:0}
+}
+
+.moveReceipt{display:grid;gap:14px}
+.moveReceipt .receiptState{display:flex;gap:12px;align-items:center;border-radius:16px;padding:16px;font-weight:600;background:color-mix(in srgb,#24b580 12%,var(--control));border:1px solid color-mix(in srgb,#34bb83 32%,transparent)}
+.moveReceipt .receiptState>svg{flex:none;width:24px;height:24px;color:#29aa78}
+.moveReceipt.attention .receiptState{background:color-mix(in srgb,#edb44b 10%,var(--control));border-color:color-mix(in srgb,#edb44b 35%,transparent)}
+.moveReceipt.attention .receiptState>svg{color:var(--accent)}
+.moveReceipt .receiptHint{font-weight:400;margin:6px 0 0;font-size:13px;line-height:1.55}
+.moveReceipt .receiptPath{overflow-wrap:anywhere;font-size:13px;padding:0 3px}
+.moveReceipt .receiptPath summary{cursor:pointer;width:fit-content;max-width:100%;font-weight:550;padding:5px 0}
+.moveReceipt .receiptPath summary svg{vertical-align:middle;margin-inline:4px 8px}
+.moveReceipt .receiptErrors{padding:0;list-style:none;margin:0;max-height:min(31vh,300px);overflow:auto}
+.moveReceipt .receiptErrors li{display:grid;gap:5px;overflow-wrap:anywhere;border-top:1px solid var(--line);padding:12px 4px}
+.moveReceipt .receiptErrors li small{opacity:.8}
+.moveReceipt .tools{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.moveReceipt #receiptWarning:empty{display:none}
+@media(prefers-reduced-motion:no-preference){.moveReceipt .receiptState>svg{animation:receiptIn .34s ease-out both}}
+@keyframes receiptIn{from{opacity:0;transform:scale(.74)}to{opacity:1;transform:scale(1)}}
+
+/* The desktop shell supplies the single Back action, including Escape. */
+dialog:has([data-sheet-back]) #pulse .ptop>[data-test=back]{display:none}
+dialog:has([data-sheet-back]) #pulse .ptop>[data-test=back]+button{margin-inline-start:auto}
+
+/* Windows handles speech. The pulse only marks a pending shortcut request. */
+.dictation{display:grid;gap:18px}
+.dictationModes{display:grid;gap:10px}
+.dictation .dictationModes button{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;background:var(--control);border:1px solid var(--line);border-radius:16px;margin:0;white-space:normal;width:100%}
+.dictationModes button>span:first-child{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:13px;color:var(--mint);background:color-mix(in srgb,var(--mint) 10%,transparent)}
+.dictationModes button>span:first-child svg{width:22px;height:22px}
+.dictationModes button>span:nth-child(2){flex:1}
+.dictationModes button b{display:block;color:var(--ink);font-weight:600;text-align:left;font-size:15px}
+.dictationModes button small{display:block;text-align:left;font-size:13px;color:var(--dim);margin-top:5px;line-height:1.45}
+.dictationModes button>svg{flex:none;color:var(--dim)}
+.dictation .dictationModes button:is(:hover,:focus-visible){border-color:var(--mint);background:color-mix(in srgb,var(--mint) 6%,var(--control))}
+.dictation .voiceChoices:empty{display:none}
+@media(max-height:560px),(max-width:520px){.dictation .dictationModes button{padding:8px;gap:10px}.dictationModes button small{line-height:1.3;margin-top:3px;font-size:12px}.dictationModes button>span:first-child{width:32px;height:32px}}
+.dictation .voiceHero{display:flex;align-items:center;gap:15px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--control)}
+.voiceHero>span{display:grid;place-items:center;flex:none;width:45px;height:45px;border-radius:50%;background:color-mix(in srgb,var(--mint) 14%,transparent);color:var(--mint)}
+.voiceHero>span svg{width:23px;height:23px}
+.dictation .voiceHero p{margin:0;color:var(--ink);line-height:1.55}
+.dictation ol{display:grid;gap:15px;list-style:none;margin:0;padding:2px 5px}
+.dictation li{display:flex;align-items:flex-start;gap:12px;line-height:1.5}
+.dictation li svg{color:var(--mint);flex:none;width:17px;height:17px;margin-top:2px}
+.voiceChoices{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:17px}
+.voiceChoices button{white-space:normal;min-block-size:40px}
+@media(max-width:640px){.voiceChoices{display:grid;grid-template-columns:1fr}.voiceChoices button{width:100%}}
+body .hero .composeBar .voiceSlot{min-width:0;container-type:inline-size;flex:1 1 0;position:relative}
+body .hero .composeBar .voiceSlot #voiceHint:not([hidden]){display:block;text-align:right;font-size:12px;color:var(--dim);padding:0 3px;line-height:1.25}
+@container (width < 135px){.voiceSlot #voiceHint{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+body .hero .composer:has(#voiceHint:not([hidden])) #voiceStart{color:var(--mint);background:color-mix(in srgb,var(--mint) 11%,transparent)}
+@media(prefers-reduced-motion:no-preference){
+ .dictation .voiceHero>span{animation:receiptIn .3s ease-out}
+ .hero #voiceStart[aria-busy=true] svg{animation:voiceReady .8s ease-in-out alternate infinite}
+ .hero .voiceSlot #voiceHint:not([hidden]){animation:voiceReady .25s ease-out}
+}
+body :is(#voiceStart,#lvMic,#spMic,#wsListen)[data-wait-voice]{outline:1px solid var(--mint);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ body :is(#voiceStart,#lvMic,#spMic,#wsListen)[data-wait-voice] svg{animation:voiceReady 1s ease-in-out alternate infinite}
+}
+@keyframes voiceReady{from{opacity:.45}to{opacity:1}}
+
+@media(max-height:500px){
+ dialog:has(.dictation){padding:14px 16px}
+ dialog:has(.dictation)>.flex:first-child{margin-block:0 10px;padding-block:0}
+ .dictation{gap:10px}
+ .dictation .voiceHero{gap:10px;padding:9px 12px;border-radius:12px}
+ .dictation .voiceHero p,.dictation li{font-size:13px;line-height:1.4}
+ .dictation .voiceHero>span{width:32px;height:32px}
+ .dictation ol{gap:8px}
+ .dictation li{gap:9px}
+ .dictation li svg{width:15px;height:15px}
+ .dictation .voiceChoices{display:flex;padding-top:10px;gap:8px}
+ .dictation .voiceChoices button{width:auto;min-height:34px;flex:1 1 auto;font-size:13px;padding:7px 8px}
+}
+
+.dictation .voiceChoices button,.moveReceipt .tools button{margin:0}
+
+/* In-flow dialogs keep priority over a background result. */
+body > .taskNotice {
+ position:fixed;z-index:12;right:clamp(12px,2vw,30px);bottom:20px;
+ box-sizing:border-box;width:max-content;max-width:calc(100vw - 24px);
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;
+ gap:12px;padding:9px 10px 9px 16px;border:1px solid var(--line);border-radius:19px;
+ background:var(--panel);color:var(--ink);box-shadow:0 12px 36px #0002,inset 0 1px 0 #ffffff0b;
+ font:inherit;font-size:14px;line-height:1.35;
+}
+.taskNotice [role=status]{font-weight:550;overflow-wrap:anywhere}
+.taskNotice .noticeIcon{display:grid;color:var(--mint);place-items:center}
+.taskNotice[data-warn] .noticeIcon{color:var(--accent,var(--ink))}
+.taskNotice button{min-height:34px;margin:0;border-radius:11px;white-space:normal;font-size:13px}
+.taskNotice .noticeDismiss{width:34px;padding:0;display:grid;place-items:center;background:transparent;color:var(--dim);border-color:transparent}
+.taskNotice .noticeDismiss:hover{background:var(--hover);color:var(--ink)}
+.taskNotice .noticeJump{background:var(--ink);color:var(--bg);border-color:transparent;padding:7px 13px}
+.taskNotice .noticeJump:hover{background:color-mix(in srgb,var(--ink) 90%,var(--bg))}
+.taskNotice button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:425px){
+ body > .taskNotice{gap:6px 10px;grid-template-columns:auto minmax(0,1fr) auto;padding:8px 12px}
+ .taskNotice .noticeJump{grid-area:2/2;justify-self:start}
+ .taskNotice .noticeDismiss{grid-area:1/3}
+}
+@media(prefers-reduced-motion:no-preference){
+ body > .taskNotice{animation:noticeArrive .18s ease-out}
+ @keyframes noticeArrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+body > output.taskSpoken{display:block!important;width:1px;height:1px;overflow:hidden;padding:0;clip-path:inset(50%);pointer-events:none}
+
+/* Keep the chosen words clear even while focus moves to the recorder. */
+@media (forced-colors:none){
+ .hero #ask::selection{background-color:#efca8f;color:#191712}
+ body .hero .composeBar:has(#voiceStart[data-replace]) .voiceSlot #voiceHint:not([hidden]){color:var(--mint);animation:none}
+}

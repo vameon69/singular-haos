@@ -1,0 +1,453 @@
+
+#sdHub .sdMore{border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+#sdHub .sdMore summary{font-size:14px;font-weight:500;cursor:pointer}
+#sdHub .sdMore[open] summary{margin-bottom:13px}
+#sdHub .sdCandidates small[hidden]{display:none}
+#sdHub .sdImport{padding:16px;border-radius:16px;background:var(--control);border:1px solid var(--line)}
+#sdHub :is(.sdIntro,.sdDraft){display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#sdHub .sdIntro>div{flex:1 1 180px}
+#sdHub .sdIntro>svg{width:26px;height:26px;color:var(--mint)}
+#sdHub .sdIntro b{font-size:15px}
+#sdHub .sdDraft{grid-column:1/-1;background:var(--hover);border-radius:12px;padding:10px 12px}
+#sdHub .sdDraft small{flex:1}
+#sdReview:not(:empty){margin-top:15px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;display:grid;gap:10px}
+#sdHub .sdCandidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px}
+#sdHub .sdCandidates label{align-content:start}
+#sdHub .sdCandidates small{font-size:12px}
+#sdHub .sdCandidates fieldset{margin:0;padding:0;min-width:0;border:0}
+#sdHub #sdReview .sdCandidates label>span{color:var(--text);min-width:0;overflow-wrap:anywhere}
+#sdHub .sdCandidates legend{padding:0;font-size:13px;color:var(--dim)}
+#sdHub #sdReview .sdCandidates label{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:36px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:14px;margin:5px 0 0;transition:background-color .16s}
+#sdHub .sdCandidates label:is(:hover,:focus-within){background:var(--hover)}
+#sdHub .sdCandidates label:has(:checked){border-color:color-mix(in srgb,var(--mint) 45%,transparent)}
+#sdHub .sdCandidates input[type=checkbox]{padding:0;width:16px;height:16px;flex:none;accent-color:var(--mint)}
+#sdHub .sdCandidates .sdWarning{color:var(--mint)}
+@media(prefers-reduced-motion:reduce){#sdHub #sdReview .sdCandidates label{transition:none}}
+#sdHub .sdChanged input{border-color:var(--mint)}
+#sdHub #sdForm h3{font-size:15px;margin-top:6px}
+#sdHub #sdForm .sdActions:last-child{padding-top:6px}
+dialog:has(#sdHub){width:min(870px,94vw);max-height:93vh}
+#sdHub,#sdNav,#sdList,#sdForm,#sdContent,#spEmployees,#spMarkForm{display:grid;gap:13px;grid-template-columns:minmax(0,1fr);min-width:0}
+#sdHub{margin-top:16px;line-height:1.45;overflow-wrap:anywhere}
+#sdHub button{margin:0;flex:none;white-space:normal}
+#sdHub .primary{width:auto}
+#sdHub h3,#sdHub strong{margin:0;display:flex;align-items:center;gap:9px}
+#sdHub small{display:block;color:var(--dim);line-height:1.5}
+#sdHub small svg{width:14px;height:14px;vertical-align:middle}
+#sdNav{grid-template-columns:1fr 1.35fr;align-items:center}
+#sdNav small{grid-column:1/-1}
+#sdNav:empty,#sdStatus:empty{display:none}
+#sdHub select,#sdHub input,#spPane select,#spPane #spCentimeters{margin:0;max-width:100%;min-width:0;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit}
+#sdHub select,#spPane select{width:100%;text-overflow:ellipsis}
+#sdHub option,#spPane option{color:var(--text);background:var(--bg)}
+#sdHub label{margin:0;display:grid;gap:5px;font-size:13px;min-width:0}
+.sdActions,.sdTools,.sdTabs,.sdStrip{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#sdHub .sdActions>:first-child{margin-right:auto}
+#sdHub .sdActions>:is(div,span,small){min-width:100px;flex:1}
+#sdHub .sdActions select{width:auto}
+#sdHub #sdContent{align-content:start}
+#sdHub .sdTools button{flex:1 1 auto}
+#sdHub .sdTools{padding:12px;background:var(--bg);border-radius:15px;justify-content:space-evenly}
+#sdHub .sdTabs{border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:2px}
+#sdHub .sdTabs button[aria-pressed=true]{background:color-mix(in srgb,var(--mint),transparent 87%);color:var(--mint)}
+#sdHub .sdGrid,#sdHub .sdPair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#sdHub .sdPair{grid-template-columns:1fr 2fr}
+#sdHub .sdAsset{padding-bottom:14px;border-bottom:1px solid var(--line)}
+#sdHub .sdAsset label{display:flex;align-items:center}
+#sdHub .sdAsset input{width:76px}
+#sdHub .sdEmpty{display:grid;justify-items:center;text-align:center;gap:14px;background:var(--bg);border-radius:16px;padding:36px 20px}
+#sdHub .sdEmpty svg{color:var(--mint)}
+#sdHub .sdEmpty>svg{width:34px;height:34px}
+#sdHub .sdEmpty small{max-width:390px}
+#sdHub .sdEmpty .primary svg{color:inherit}
+#sdHub #sdStatus,#sdHub em,#spRoot .sdWarn{color:var(--mint);font-style:normal;font-size:13px;display:block}
+#sdHub #sdStatus:empty{display:none}
+#spPane .sdStrip{gap:6px;margin-bottom:12px}
+#spPane .sdStrip button{flex:1 1 auto;font-size:12px;padding:6px}
+#spPane .sdBlock,#spRoot #spReview>div{padding:11px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;gap:7px;grid-template-columns:minmax(0,1fr);font-size:13px}
+#spPane .sdQuote{display:block;white-space:pre-wrap;max-height:180px;overflow:auto;line-height:1.5;overflow-wrap:anywhere}
+#spPane .sdOld,#spPane .sdNew{padding:6px 8px;border-radius:6px;background:rgba(220,85,60,.13);border-left:3px solid #ca7662}
+#spPane .sdNew{background:rgba(39,170,130,.13);border-color:#39a887}
+#spPane #spEmployees label{display:flex;gap:8px;align-items:flex-start}
+#spEmployees input[type=checkbox]{width:17px;flex:none}
+#spRoot #spMarkForm label{display:flex;gap:12px;align-items:center}
+#spRoot #spCentimeters{width:76px}
+#spRoot #spPane{scrollbar-gutter:stable;container-type:inline-size}
+
+@media(max-height:780px){#spRoot #spPanel:has(#spOrg),#spRoot #spMarkForm{row-gap:7px!important}#spRoot #spPane .sdStrip{margin-bottom:7px}}
+#spRoot #spPane .sdStrip{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:5px}
+#spRoot #spPane .sdStrip button{gap:4px;min-width:0;padding-inline:4px;white-space:normal}
+#spRoot #spPanel:has(#spOrg),#spRoot #spMarkForm{gap:10px}
+#spRoot #spMarkForm:empty{display:none}
+#spRoot .sdMarkHeader,#spRoot .sdMarkSize{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#spRoot .sdMarkHeader #spBack{font-size:12px;padding:5px 7px;min-height:30px;gap:4px}
+#spRoot #spPanel .sdMarkHeader h3{margin:0}
+#spRoot .sdMarkSize>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#spRoot #spMarkForm label{flex:none;gap:6px}
+#spRoot #spPlaceOrg{width:100%}
+@container(max-width:315px){#spRoot .sdStrip button svg{display:none}}
+@container(max-width:250px){#spRoot #spPane .sdStrip{grid-template-columns:repeat(2,minmax(0,1fr))}#spRoot .sdStrip #spOrgSign{grid-column:1/-1}}
+#spPane #spPanel{font-size:13px}
+#spRoot #spBody{grid-template-columns:minmax(0,1fr) clamp(292px,28vw,354px)}
+@media(max-width:870px){#spRoot #spBody{grid-template-columns:minmax(0,1fr) 250px}}
+@media(max-width:730px){#sdHub .sdGrid,#sdNav{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:690px){#spRoot #spPane{max-height:42vh}}
+
+#sdHub #sdParties{display:grid;gap:8px}
+#sdHub #sdParties button{display:flex;align-items:center;justify-content:flex-start;gap:14px;text-align:left;white-space:normal;min-width:0;min-height:66px;padding:12px 16px;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+#sdHub #sdParties button:is(:hover,:focus-visible){background:var(--hover);border-color:var(--mint)}
+#sdHub #sdParties button>span{flex:1;min-width:0;display:grid;gap:4px}
+#sdHub #sdParties button>svg:first-child{width:21px;height:21px;color:var(--mint)}
+#sdHub #sdReview :is(strong,b,small){overflow-wrap:anywhere}
+#sdHub #sdReview .sdReviewNote{padding:10px 12px;border-left:2px solid var(--mint);background:var(--hover);color:var(--ink)}
+#sdHub #sdReview .sdActions strong{min-width:0;flex:1 1 150px}
+#sdHub #sdReview .sdActions button{white-space:normal;margin-block:0}
+
+#sdHub #sdReview .sdCandidates{background:transparent;gap:15px 16px}
+#sdHub #sdReview .sdCandidates label>span,#sdHub #sdParties button b{color:var(--ink)}
+#sdHub #sdReview .sdCandidates label:has(:checked){background:color-mix(in srgb,var(--mint) 5%,var(--panel));border-color:color-mix(in srgb,var(--mint) 32%,var(--line))}
+#sdHub #sdReview .sdCandidates label:focus-within{outline:2px solid var(--mint);outline-offset:2px}
+#sdHub #sdReview .sdCandidates .sdWarning{color:var(--ink);font-weight:600}
+#sdHub #sdReview #sdApply{font-variant-numeric:tabular-nums}
+
+/* Offer the document first. Only one step asks for input at a time. */
+#sdFields{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
+#sdFields[hidden],#sdReadState:empty,#sdForm:not(.sdStart) .sdManual,#sdForm:has(#sdSkip) .sdManual{display:none}
+#sdReadState{font-size:14px;padding:12px 0 0;line-height:1.5;overflow-wrap:anywhere}
+#sdForm.sdStart:not(:has(#sdSkip)) .sdIntro{display:grid;justify-items:center;text-align:center;gap:15px;padding:14px 6px}
+#sdForm.sdStart:not(:has(#sdSkip)) .sdIntro>svg{width:36px;height:36px;stroke-width:1.4}
+#sdForm.sdStart:not(:has(#sdSkip)) .sdIntro b{font-size:18px}
+#sdForm.sdStart:not(:has(#sdSkip)) .sdIntro small{margin-top:6px}
+#sdForm .sdManual{display:flex;gap:12px;align-items:center;justify-content:flex-start;padding:14px 18px;min-height:52px;background:transparent;border:1px solid var(--line);border-radius:15px;text-align:left;font-size:14px;color:var(--ink)}
+#sdForm .sdManual svg{color:var(--dim)}
+#sdForm .sdManual svg:last-child{margin-inline-start:auto}
+#sdForm .sdManual:is(:hover,:focus-visible){border-color:var(--mint);background:var(--hover)}
+
+@media(prefers-reduced-motion:no-preference){#sdFields:not([hidden]),#sdParties,#sdReview .sdCandidates{animation:sdStepIn .18s ease-out}}
+@keyframes sdStepIn{from{opacity:.92}to{opacity:1}}
+
+#sdHub .sdFind{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--control);margin-bottom:14px}
+#sdHub .sdFind[hidden]{display:none}
+#sdHub .sdFindRow,#sdHub .sdFindMeta,#sdHub .sdFoundSource,#sdFound>button{display:flex;align-items:center;gap:12px;min-width:0}
+#sdHub .sdFindRow>input{min-width:0;flex:1;height:42px}
+#sdHub .sdFindMeta{justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:9px}
+#sdHub .sdFindMeta>button{margin:0;color:var(--mint)}
+#sdHub .sdFoundSource>div,#sdFound>button span{min-width:0;display:grid;gap:4px;overflow-wrap:anywhere;text-align:start}
+#sdHub .sdFoundSource>svg,#sdHub .sdFindRow>svg{color:var(--mint);flex-shrink:0}
+#sdFound:not(:empty){display:grid;gap:7px;border-top:1px solid var(--line);padding-top:12px;margin-top:10px;overflow-wrap:anywhere}
+#sdFound>button{border:1px solid var(--line);padding:12px;justify-content:flex-start;height:auto;white-space:normal}
+#sdFound>button span{flex:1}
+#sdFound[aria-busy] span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--mint);margin-right:9px}
+@media(prefers-reduced-motion:no-preference){#sdFound[aria-busy] span:before{animation:sdSpin 1s linear infinite}}
+@keyframes sdSpin{to{transform:rotate(360deg)}}
+@media(max-width:600px){#sdHub .sdFindRow{flex-wrap:wrap}#sdHub .sdFindRow>button{width:100%}}
+
+
+#sdForm.sdCompact .sdIntro>div,#sdForm.sdCompact .sdIntro>svg,#sdForm.sdCompact .sdOptional,#sdForm.sdCompact .sdGrid>label:not(.sdChanged):not(.sdNeedsName),#sdForm.sdCompact #sdFields>small,#sdForm.sdCompact #sdFields>h3{display:none}
+#sdForm.sdCompact .sdIntro{display:flex;justify-content:flex-end;position:relative;z-index:1;float:right;margin-left:8px}
+#sdForm.sdCompact #sdReview{margin:0;padding:0;border:0;display:flex;flex-direction:column;align-items:flex-start}
+#sdForm.sdCompact .sdCompactTools button{padding:0;font-size:13px;color:var(--mint)}
+#sdForm.sdCompact .sdChanged input{color:var(--ink);font-size:14px}
+#sdForm.sdCompact .sdGrid{row-gap:14px}
+#sdForm.sdCompact .sdGrid>label.sdChanged:only-child{grid-column:1/-1}
+#sdForm.sdCompact .sdActions{padding-top:12px}
+@media(max-width:630px){#sdForm.sdCompact .sdIntro{float:none;margin:0 0 10px}}
+
+
+/* One frame for company cards, imports, employee edits and the business brief. */
+dialog:has(#sdHub),dialog:has(#biz){width:min(958px,95vw)!important;height:min(756px,92dvh)!important;max-height:92dvh!important;scrollbar-gutter:stable;overflow:auto;align-content:start;scroll-padding-block:60px 24px}
+#sdHub #sdNav:not(:empty){grid-template-columns:minmax(0,1fr) auto auto;gap:10px;display:grid;align-items:center}
+#sdHub #sdSelect{font-weight:600;min-height:40px;padding-inline:14px}
+#sdHub #sdList.orgBoard{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#sdHub .orgTile,#sdHub .orgFiles{border:1px solid var(--line);border-radius:18px;background:var(--control);padding:16px 18px;position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px}
+#sdHub .orgTile .orgHead,#sdHub .orgFoot{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0;flex-wrap:wrap}
+#sdHub .orgHead h3,#sdHub .orgFiles strong{font-size:15px;line-height:1.35;min-height:30px}
+#sdHub .orgHead h3 svg,#sdHub .orgFiles strong svg{color:var(--mint);width:18px;height:18px}
+#sdHub .orgHead button{padding:5px 8px;min-height:30px;color:var(--mint);font-size:13px}
+#sdHub [hidden]{display:none!important}
+#sdHub .orgTile p{font-size:14px;color:var(--dim);margin:0;max-width:38ch;text-align:left}
+#sdHub .orgScroll{max-height:130px;overflow:auto;display:grid;gap:9px;align-content:start;scrollbar-width:thin;padding-right:6px;min-height:97px}
+#sdHub .orgScroll .sdPair{font-size:14px;grid-template-columns:minmax(72px,31%) minmax(0,1fr);gap:10px}
+#sdHub .sdPair small{font-size:13px}
+#sdHub .orgScroll .sdPair span{overflow-wrap:anywhere;line-height:1.3}
+#sdHub .orgRow,#sdHub .orgRow button{display:flex;align-items:center;gap:9px}
+#sdHub .orgRow button:first-child{flex:1;min-width:0;justify-content:flex-start;padding:5px;text-align:start}
+#sdHub .orgRow button span:not(.orgAvatar){flex:1;min-width:0}
+#sdHub .orgRow button svg,#sdHub .orgIcon{color:var(--dim);flex-shrink:0}
+#sdHub .orgRow .orgAvatar{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;font-weight:600;background:color-mix(in srgb,var(--mint) 12%,transparent);color:var(--mint)}
+#sdHub .orgRow .orgIcon{padding:8px}
+#sdHub .orgTile .orgDrawing{color:var(--mint);width:108px;height:65px;position:absolute;right:13px;top:14px;pointer-events:none;opacity:.89}
+#sdHub .orgBody{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:end}
+#sdHub .orgBody>:is(.orgOwner,p,select){max-width:calc(100% - 103px);font-size:14px;min-height:28px;display:flex;align-items:center}
+#sdHub .orgBody .orgOwner{font-weight:500;line-height:1.3}
+#sdHub .orgBody select{padding:5px 9px}
+#sdHub .orgTile .sdAsset{border:0;padding:0;gap:9px}
+#sdHub .orgTile .sdAsset label{color:var(--dim);font-size:13px;gap:9px}
+#sdHub .orgTile .sdAsset input{width:63px;font-size:14px;padding:8px 7px;color:var(--ink);height:36px;appearance:textfield}
+#sdHub .orgTile .sdAsset button{font-size:13px;min-height:36px}
+#sdHub .orgTile .sdAsset small{flex:1 1 54%}
+#sdHub .orgTile :is(#sdFirst,#sdSignerAdd){justify-self:start}
+#sdHub .orgFiles select{max-width:170px}
+#sdHub .orgFiles strong{margin-inline-end:auto}
+#sdHub .orgFoot button{color:var(--dim);font-size:13px}
+#sdHub .orgHint{font-size:12px}
+#sdHub .orgTile.orgEditing .sdGrid{grid-template-columns:minmax(0,1fr);gap:8px}
+#sdHub .orgEditing #sdFields>small{display:none}
+#sdHub .orgBoard:has(.orgEditing){align-items:start}
+#sdHub .orgEditing{border-color:color-mix(in srgb,var(--mint) 48%,var(--line))}
+#sdHub .orgBoard:has(.orgEditing) .orgTile[inert]{opacity:.64}
+#sdHub #sdForm.sdStart:not(:has(#sdSkip)) .sdIntro{padding:20px 10px;gap:13px}
+#sdHub #sdForm.sdStart .sdImport{background:linear-gradient(125deg,color-mix(in srgb,var(--mint) 6%,var(--control)),var(--control));order:0}
+/* No foreground transition across the primary/outline swap. */
+#sdHub #sdForm #sdImport{transition-property:box-shadow,border-color}
+#sdHub #sdForm #sdImport.outline{color:var(--ink);background:var(--panel);border:1px solid var(--line)}
+#sdHub #sdForm #sdImport.outline:enabled:is(:hover,:focus-visible){background:var(--hover);border-color:var(--mint)}
+#sdHub .sdFind{margin-bottom:0}
+#sdHub .sdFindRow>button.primary{color:var(--ink);background:var(--panel);border:1px solid var(--line)}
+#sdHub .sdFindRow>button.primary:hover{background:var(--hover)}
+#sdHub #sdFields>.sdActions{position:sticky;bottom:-1px;background:var(--panel);z-index:2;padding:10px 0}
+#sdHub .sdCompactTools{display:flex;gap:6px 16px;flex-wrap:wrap}
+#sdHub #sdStatus:not(:empty){position:sticky;bottom:0;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel);z-index:3}
+@media(max-width:850px){
+ #sdHub .orgTile{padding:14px}
+ #sdHub .orgTile .sdAsset button{padding-inline:9px}
+ #sdHub .orgTile .sdAsset label{gap:4px}
+}
+@media(max-width:760px){
+ #sdHub #sdList.orgBoard{grid-template-columns:minmax(0,1fr)}
+ #sdHub #sdNav:not(:empty){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sdHub #sdSelect{grid-column:1/-1}
+ #sdHub .orgFiles .sdActions{flex-wrap:wrap}
+ #sdHub .orgScroll{max-height:180px;min-height:0}
+}
+@media(max-width:480px){
+ #sdHub #sdNav:not(:empty){grid-template-columns:minmax(0,1fr)}
+ #sdHub .orgTile .orgDrawing{width:83px}
+ #sdHub .orgTile .orgBody>:is(.orgOwner,p,select){max-width:calc(100% - 78px)}
+}
+
+#sdHub #sdContent>:is(section,form),#sdHub #sdReview>section{animation:none!important}
+#sdHub #sdForm:has(#sdSkip) .sdFind,#sdHub #sdFields #sdCancel{display:none!important}
+#sdHub #sdFields>.sdActions{justify-content:flex-end}
+#sdHub .orgEditing #sdFields>.sdActions{position:static;background:none}
+#sdHub #sdFields>.sdActions #sdSave{margin:0}
+#sdHub .orgRow button b{color:var(--ink)}
+#sdHub .orgTile .sdAsset button[id^="sdSize"]{flex:1 0 auto}
+#sdHub .orgTile .sdAsset:has(button[id^="sdSize"]:not([hidden])) button[id^="sdUpload"],#sdHub .orgTile .sdAsset:has(button[id^="sdSize"]:not([hidden])) button[id^="sdDrop"]{display:none}
+#sdHub .orgTile.orgEditing .sdGrid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+#sdHub #sdForm.sdStart:has(.sdFind) .sdIntro{display:flex;padding:4px 0;text-align:left;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:12px}
+#sdHub #sdForm.sdStart:has(.sdFind) .sdIntro>div{flex:1 1 225px;min-width:0}
+#sdHub #sdForm.sdStart:has(.sdFind) .sdIntro>button{margin-inline-start:auto}
+@media(max-width:640px){#sdHub #sdForm.sdStart:has(.sdFind) .sdIntro>button{width:100%}}
+#sdHub #sdForm.sdStart:has(.sdFind) .sdIntro b{font-size:15px}
+#sdHub #sdForm.sdStart:has(.sdFind) .sdIntro>svg{width:25px;height:25px}
+#sdHub #sdForm.sdStart .sdImport:has(#sdSkip){order:-1}
+@media (max-width:760px){#sdHub #sdList:has(.orgEditing) #sdTeam{grid-row:1}}
+
+/* Keep the same controls reachable while moving between cards and forms. */
+dialog:has(#sdHub)> .flex:first-child{position:sticky;top:0;z-index:6;background:var(--sheet);box-shadow:0 -14px 0 14px var(--sheet);padding-block:5px}
+dialog:has(#sdHub){scroll-padding-block:84px 24px}
+dialog:has(#sdHub #sdStatus:not(:empty)){scroll-padding-bottom:80px}
+#sdHub .orgEditingFor{font-size:14px;line-height:1.4;min-width:0}
+#sdHub .orgEditingFor svg{flex-shrink:0;color:var(--mint);width:17px}
+#sdHub .orgEditingFor span{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#sdHub .orgSaved{color:var(--ink);font-size:13px}
+#sdHub .sdDraft small{min-width:min(150px,100%);overflow-wrap:anywhere}
+#sdHub .sdDraft b{color:var(--ink);font-weight:550}
+#sdHub .orgEditing #sdSave{max-width:100%;min-width:0}
+#sdHub .orgEditing #sdSave svg{flex-shrink:0}
+#sdHub #sdFields input[aria-invalid=true]{border-color:var(--mint)}
+#sdHub .orgScroll{scroll-padding:4px}
+
+
+#sdHub #sdMissingName,#sdHub .sdFieldWarning{color:var(--mint);font-size:13px;line-height:1.4}
+#sdHub #sdFields label:has([aria-invalid]){align-content:start}
+#sdHub #sdFields .sdGrid{align-items:start}
+
+
+/* Names cannot displace the edit/remove buttons, even in a narrow window. */
+#sdHub .orgScroll{grid-template-columns:minmax(0,1fr)}
+#sdHub .orgRow{min-width:0}
+#sdHub .orgRow button:first-child{flex:1 1 0;padding-inline:3px}
+#sdHub .orgRow button span:not(.orgAvatar)>:is(b,small){display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sdHub .orgBody b.orgOwner{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:3px}
+#sdHub .sdDraft b{display:inline;white-space:normal}
+#sdHub .sdDraft small{line-height:1.42}
+#sdHub .sdDraft b[title]{display:inline-block;white-space:nowrap;max-width:100%;vertical-align:bottom;text-overflow:ellipsis;overflow:hidden}
+
+
+/* The source text is a temporary alternative to the file picker. */
+#sdHub #sdForm .sdChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#sdHub #sdForm:not(.sdStart) .sdChoices,#sdHub #sdForm:has(#sdSkip) .sdChoices,#sdHub #sdForm.sdPasting>:not(#sdPasteBox),#sdHub #sdPasteBox[hidden]{display:none!important}
+#sdHub #sdPasteBox{display:grid;gap:12px;background:var(--control);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2vw,22px)}
+#sdHub #sdPasteBox label{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink)}
+#sdHub #sdPasteBox label svg{color:var(--mint);flex-shrink:0}
+#sdHub #sdRaw{resize:vertical;min-height:108px;max-height:40vh;width:100%;font:inherit;line-height:1.55;border-radius:13px;border:1px solid var(--line);padding:14px;box-sizing:border-box;background:var(--panel);color:var(--ink)}
+#sdHub #sdRaw:focus{outline:none;border-color:var(--mint)}
+#sdHub #sdTextHint:empty{display:none}
+#sdHub #sdTextHint{color:var(--mint)}
+#sdHub #sdFillText{margin-inline-start:auto}
+@media(max-width:660px){#sdHub #sdForm .sdChoices{grid-template-columns:minmax(0,1fr);gap:9px}}
+
+#sdHub .sdNeedsName input:focus{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 16%,transparent)}
+
+/* Keep the source and document picker together after expanding the draft. */
+#sdHub #sdForm:not(.sdCompact) .sdImport:has(.sdFoundSource){display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#sdHub #sdForm:not(.sdCompact) .sdImport:has(.sdFoundSource) .sdIntro{order:2}
+#sdHub #sdForm:not(.sdCompact) .sdImport:has(.sdFoundSource) .sdIntro>:is(div,svg){display:none}
+#sdHub #sdForm:not(.sdCompact) .sdImport:has(.sdFoundSource) #sdReview{margin:0;padding:0;border:0;flex:1 1 245px;min-width:0}
+#sdHub #sdForm:not(.sdCompact) #sdReview .sdCompactTools button{padding:0;font-size:13px;color:var(--mint)}
+#sdHub #sdForm .sdNeedsName input:placeholder-shown{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 6%,var(--control))}
+
+
+/* Session drafts stay in one compact row until the user opens the others. */
+#sdHub .sdDrafts{grid-column:1/-1;display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:6px}
+#sdHub .sdDrafts .sdDraft{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-width:0;border:1px solid var(--line);background:var(--control);border-radius:15px;padding:10px 13px}
+#sdHub .sdDrafts .sdDraft>svg{color:var(--mint);width:18px;height:18px}
+#sdHub .sdDrafts .sdDraftTitle{min-width:0;display:grid;gap:2px}
+#sdHub .sdDrafts .sdDraftTitle :is(b,small){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#sdHub .sdDrafts .sdDraftTitle b{font-size:14px}
+#sdHub .sdDrafts .sdDraftTitle small,#sdHub .sdDraftHint{font-size:12px;color:var(--dim)}
+#sdHub #sdOlderList{display:grid;gap:6px;min-width:0;grid-template-columns:minmax(0,1fr);max-height:240px;overflow:auto;scrollbar-width:thin;scroll-padding:10px}
+#sdHub .sdDraftActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#sdHub .sdDraftActions button{font-size:13px;min-height:34px;padding:6px 10px}
+#sdHub .sdDraftActions .sdDiscardDraft{padding:7px;color:var(--dim)}
+#sdHub .sdDraftActions .sdDiscardDraft:hover{color:var(--ink)}
+#sdHub #sdOlder[aria-expanded=true] svg{transform:rotate(180deg)}
+#sdHub .sdConflict{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;grid-column:1/-1}
+#sdHub .sdConflict small{flex:1 1 160px;overflow-wrap:anywhere;color:var(--ink)}
+#sdHub .sdConflict button{font-size:13px;padding:6px 9px;border:1px solid var(--line)}
+@media(max-width:740px){
+ #sdHub .sdDrafts .sdDraft{grid-template-columns:auto minmax(0,1fr);gap:8px 12px}
+ #sdHub .sdDraftActions{grid-column:1/-1;justify-content:flex-end;gap:6px}
+ #sdHub #sdOlder{margin-right:auto}
+ #sdHub .sdDraftActions button{padding-inline:8px}
+}
+
+@media(max-width:510px){
+ #sdHub .sdDraftActions{flex-wrap:nowrap;gap:4px}
+ #sdHub .sdDraftActions #sdOlder{font-size:0;gap:4px;padding-inline:6px}
+ #sdHub .sdDraftActions #sdOlder::after{content:attr(data-count);font-size:13px;font-variant-numeric:tabular-nums}
+ #sdHub .sdDraftActions button[id^="sdResume"]{gap:5px}
+ #sdHub .sdDraftActions .sdDiscardDraft{padding-inline:6px}
+}
+@media(max-width:370px){
+ #sdHub .sdDraftActions button[id^="sdResume"] svg{display:none}
+ #sdHub .sdDrafts .sdDraft{padding-inline:8px}
+}
+#sdHub .sdConflict small{overflow-wrap:anywhere}
+#sdHub .sdConflictCell{display:grid;gap:8px;min-width:0}
+#sdHub .sdConflictCell .sdConflict small{flex-basis:100%}
+#sdHub #sdFormStatus:empty{display:none}
+#sdHub #sdFormStatus:not(:empty){flex:1 1 190px;font-size:13px;line-height:1.45;overflow-wrap:anywhere;color:var(--mint)}
+
+
+#sdHub #sdFields :is(input,summary){scroll-margin-block:20px 58px}
+@media(max-width:630px){
+ #sdHub #sdForm.sdCompact .sdImport{padding:12px}
+ #sdHub #sdForm.sdCompact .sdIntro{float:right;margin:0 0 0 8px}
+ #sdHub #sdForm.sdCompact #sdImport.outline{width:36px;height:36px;min-height:36px;padding:0;display:inline-grid;place-items:center}
+ #sdHub #sdForm.sdCompact #sdImport.outline span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+ #sdHub #sdForm.sdCompact #sdReview{display:block}
+ #sdHub #sdForm.sdCompact .sdCompactTools{clear:both;margin-top:7px;gap:4px 12px}
+ #sdHub #sdForm.sdCompact .sdCompactTools button{min-height:30px}
+}
+
+#sdHub #sdFound .sdChoiceName{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;min-width:0}
+#sdHub #sdFound .sdChoiceName b{min-width:0;color:var(--ink);overflow-wrap:anywhere}
+#sdHub #sdFound .sdChoiceName em{font-size:12px;font-style:normal;font-weight:500;color:var(--mint);font-variant-numeric:tabular-nums}
+#sdHub #sdFound>button>svg{flex-shrink:0}
+
+/* The microphone stays next to the company name, including compact forms. */
+#sdHub .sdFindRow>#sdDictate{
+ display:inline-flex;align-items:center;justify-content:center;
+ flex:0 0 42px;width:42px;min-width:42px;height:42px;
+ padding:0;border-radius:12px;color:var(--mint);margin:0
+}
+#sdHub #sdDictate svg{width:19px;height:19px}
+#sdHub #sdDictate:hover:not(:disabled){border-color:currentColor}
+#sdHub #sdDictate:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#sdHub #sdDictate:disabled{opacity:.55;cursor:default}
+@media(max-width:600px){#sdHub .sdFindRow:has(#sdDictate){gap:9px}}
+/* Keep the native keyboard and selection model, including the fallback menu. */
+@supports (appearance:base-select) and selector(::picker(select)){
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup),#sdHub :is(#sdSelect,#sdSigner,#sdGroup)::picker(select){appearance:base-select}
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-items:center;gap:12px}
+ #sdHub #sdSelect{height:40px}
+ #sdHub #sdSigner{height:34px}
+ #sdHub #sdGroup{width:150px;height:36px}
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup)>button{
+  all:unset;display:flex;flex:1;min-width:0;align-items:center;color:inherit;text-align:start;
+  background:transparent;box-shadow:none;cursor:inherit;pointer-events:none
+ }
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup) selectedcontent{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ #sdHub :is(#sdSelect,#sdSigner) selectedcontent:has(.sdEnd){display:flex;align-items:baseline}
+ #sdHub :is(#sdSelect,#sdSigner) selectedcontent>span:has(.sdEnd){display:flex;min-width:0}
+ #sdHub :is(#sdSelect,#sdSigner) selectedcontent .sdStem{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #sdHub :is(#sdSelect,#sdSigner) selectedcontent .sdEnd{flex:none;white-space:pre}
+ #sdHub #sdSigner selectedcontent .sdEnd{max-width:55%;overflow:hidden;text-overflow:ellipsis}
+ #sdHub #sdSigner selectedcontent .sdNumber{flex:none;white-space:pre}
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup)::picker-icon{
+  content:"";box-sizing:border-box;flex:none;width:7px;height:7px;color:var(--dim);
+  border:solid currentColor;border-width:0 1.6px 1.6px 0;margin:-3px 2px 0;rotate:45deg
+ }
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup):open::picker-icon{rotate:225deg;margin-top:3px;color:var(--mint)}
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup)::picker(select){
+  box-sizing:border-box;inline-size:anchor-size(width);min-inline-size:min(340px,calc(100vw - 32px));
+  max-inline-size:calc(100vw - 32px);max-block-size:min(324px,calc(50vh - 36px));overflow:auto;
+  position-try-order:most-block-size;scroll-behavior:auto;
+  overscroll-behavior:contain;scroll-padding:6px;padding:5px;margin-block:6px;
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:14px;box-shadow:0 12px 36px #0003
+ }
+ #sdHub #sdGroup::picker(select){min-inline-size:min(188px,calc(100vw - 32px))}
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup) option{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;white-space:normal;overflow-wrap:anywhere;
+  border-radius:9px;min-height:42px;line-height:1.4;font-size:14px;font-weight:500;color:var(--ink);background:transparent
+ }
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup) option>span{min-width:0;overflow-wrap:anywhere}
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup) option::checkmark{color:var(--mint)}
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup) option:checked{background:var(--control)}
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup) option:is(:hover,:focus-visible){background:var(--hover)}
+ #sdHub :is(#sdSelect,#sdSigner,#sdGroup) option:focus-visible{outline:1px solid var(--mint);outline-offset:-2px}
+}
+
+#sdHub .sdFolder{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:var(--dim)}
+#sdHub .sdPaperTools,#sdHub .sdPaperTools label,#sdHub .sdPaperNav{display:flex;align-items:center;gap:8px;min-width:0}
+#sdHub .sdPaperTools{flex-wrap:wrap;gap:8px 18px}
+#sdHub .sdPaperTools label{flex:1 1 200px;padding:0 10px;border-radius:11px;background:var(--panel);border:1px solid var(--line);color:var(--dim)}
+#sdHub .sdPaperTools label:focus-within{border-color:var(--mint)}
+#sdHub #sdDocumentSearch{flex:1;min-width:0;height:37px;border:0;background:none;outline:0;box-shadow:none;padding:0;font-size:14px}
+#sdHub .sdPaperNav{margin-left:auto;gap:5px}
+#sdHub .sdPaperNav small{margin-right:5px;font-variant-numeric:tabular-nums}
+#sdHub #sdFileRows{min-width:0;color:var(--dim);font-size:14px}
+#sdHub #sdFileRows:empty{display:none}
+#sdHub .sdPaper{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto auto;gap:7px;padding:8px 0}
+#sdHub .sdPaper+.sdPaper{border-top:1px solid var(--line)}
+#sdHub .sdPaper small,#sdHub .sdPaper b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
+#sdHub .sdPaper b{font-size:14px;font-weight:500;color:var(--ink)}
+#sdHub .sdPaper small{font-size:12px}
+#sdHub .sdPaper>svg{margin-right:4px;color:var(--mint)}
+#sdHub .orgFiles .orgIcon{padding:9px;flex:none;border-radius:10px}
+#sdHub .orgFiles .orgIcon:disabled{opacity:.45}
+#sdHub .orgFiles .orgIcon:hover:enabled{color:var(--mint);background:var(--hover)}
+
+/* Keep the search field still on short result pages. */
+#sdHub #sdFileRows.sdPages{min-height:290px}
+@media(max-width:565px){
+ #sdHub .sdFolder>span{display:none}
+ #sdHub #sdPapers>.sdActions>strong{flex-basis:100%}
+ #sdHub .sdPaperTools label{flex-basis:175px}
+}
+
+#sdHub .sdPaper b:has(>span){display:flex;min-width:0;align-items:baseline}
+#sdHub .sdPaper b>span:first-child{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+#sdHub .sdPaper b>span:last-child{flex:none;white-space:pre}
+#sdHub .sdPaper small{font-variant-numeric:tabular-nums}
+
+/* Prevent extra digits in the range from wrapping controls on the last page. */
+#sdHub .sdPaperTools{display:grid;grid-template-columns:minmax(0,1fr) auto}
+#sdHub .sdPaperNav small{min-width:14ch;text-align:end;white-space:nowrap}
+@media(max-width:545px){
+ #sdHub .sdPaperTools{grid-template-columns:minmax(0,1fr)}
+}

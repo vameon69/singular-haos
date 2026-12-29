@@ -1,0 +1,56 @@
+#tdBar,#td .tdLine,#td .tdRow,#td nav,#tdBar button{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#tdBar{margin:0 auto 18px;padding:8px 10px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(110deg,color-mix(in srgb,var(--mint) 6%,transparent),transparent 64%);gap:4px}
+#tdBar button{padding:10px 14px;min-height:44px;border-radius:12px;justify-content:center;font-size:13px;gap:10px}
+#tdBar #tdHome{flex:1;justify-content:flex-start;text-align:left;min-width:220px;flex-wrap:nowrap}
+#tdBar #tdHome span{display:grid;gap:3px}
+#tdBar #tdHome svg:first-child{height:22px;width:22px;color:var(--mint)}
+#tdBar #tdHome svg:last-child{margin-left:auto;opacity:.56}
+#tdBar small,#td small{font-size:12px;color:var(--dim);line-height:1.5}
+dialog:has(#td){width:min(780px,95vw);max-height:91vh;scrollbar-gutter:stable}
+#td,#tdBody,#tdDetails,#tdConfig,#tdOffers{display:grid;min-width:0;gap:14px;overflow-wrap:anywhere}
+#td nav{padding:12px 0;border-bottom:1px solid var(--line);gap:4px}
+#td h3{margin:0;font-size:18px;font-weight:590;letter-spacing:-.03em}
+#td .tdLead{padding:20px;border-radius:16px;background:linear-gradient(112deg,color-mix(in srgb,var(--mint) 12%,transparent),transparent);border:1px solid color-mix(in srgb,var(--mint) 18%,var(--line));display:grid;gap:7px}
+#td .tdLead h3{font-size:23px}
+#td .tdLead small:first-child{color:var(--mint);letter-spacing:.12em;font-size:11px;font-weight:600}
+#td .tdRow{padding:4px 0 14px;border-bottom:1px solid var(--line);justify-content:space-between;font-size:14px}
+#td .tdRow>span,#td label{display:grid;gap:6px;min-width:0;flex:1 1 185px}
+#td label{font-size:12px;color:var(--dim);flex-basis:125px}
+#td :is(input,select),#biz #bzLetter{width:100%;min-width:0;max-width:100%;min-height:40px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:9px 10px;font:inherit;box-sizing:border-box}
+#td button{margin:0;font-size:13px;min-height:36px;padding:8px 11px}
+#td .tdLine{align-items:end;gap:8px}
+#td .tdSelected{background:color-mix(in srgb,var(--mint) 13%,transparent);color:var(--mint)}
+#td :is(small,summary){display:block;user-select:text}
+#td details{padding:14px;border:1px solid var(--line);border-radius:12px}
+#td summary{cursor:pointer;font-size:14px}
+#td details>small,#td details>.tdLine{margin-top:12px}
+#td details summary:before{content:'+  ';color:var(--mint)}
+#td details[open] summary:before{content:'−  '}
+#td #tdWeek button{font-size:12px;padding:6px 9px;flex:1 1 auto}
+#td #tdMsg{color:var(--mint)}
+#td :is(small,div):empty{display:none}
+#biz #bzReview{max-height:48vh;overflow:auto;overflow-wrap:anywhere}
+#bzReview .bzDoc>div{min-width:0}
+#bzReview .bzCheck{margin-top:6px}
+#bzReview .bzCheck+.bzCheck{color:var(--mint)}
+
+#tdBar.wrap{max-width:790px}
+#td :is(input,select,button,label,h3,small),#td :is(.tdLine,.tdRow,#tdConfig){margin:0}
+#td :is(#tdDetails,#tdBody,#tdConfig,#tdOffers){grid-auto-rows:max-content;align-content:start}
+#td #tdDetails .tdLine>button{width:auto;min-width:130px}
+#td .tdLine b{margin:0 auto 0 0;align-self:center}
+#td .tdLine:has(#tdPrompt) label{flex-basis:230px}
+#td :is(.tdLead,#tdBody,#tdDetails,#tdOffers){gap:10px}
+
+#td #tdList{display:grid;min-width:0;gap:12px;align-content:start}
+#td #tdList:empty,#td #tdPager[hidden],#td #tdList [hidden],#td .tdSingle>:is(.tdLine,#pToday){display:none}
+#td .tdLead .tdLine{justify-content:space-between}
+#td #tdMode{font-size:12px;line-height:1.25;min-width:116px}
+#td #tdPager{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#td #tdPosition{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+#td #tdPager button:disabled{opacity:.44;cursor:default}
+#td #tdList .tdRow>span{overflow-wrap:anywhere}
+#td #tdList .tdRow .tdLine{max-width:100%}
+#td .tdSingle #tdList .tdRow{align-content:center;min-height:122px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--bg);gap:16px}
+#td .tdSingle #tdList b{font-size:18px;line-height:1.32;letter-spacing:-.015em}
+#td .tdSingle #tdList small:empty{display:none}

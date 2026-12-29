@@ -1,0 +1,101 @@
+dialog:has(#biz){width:min(932px,95vw);max-height:94vh;scrollbar-gutter:stable}
+#biz{--bzTint:color-mix(in srgb,var(--mint),transparent 90%);--bzLine:color-mix(in srgb,var(--mint),transparent 78%);margin-top:15px;line-height:1.42;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#biz,#bizTop,#bizContent,#bizForm,.bzHero,.bzQuote,#bizSteps,#bizAvailable{display:grid;gap:13px;grid-template-columns:minmax(0,1fr);min-width:0}
+#biz [hidden],#biz :is(#bizAvailable,#bizStatus,small,.bzBar):empty{display:none!important}
+#bizTop{gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+#biz :is(button,h3,label,input,select,form){margin:0;min-width:0}
+#biz h3{font-size:17px;letter-spacing:-.025em;line-height:1.24}
+#biz button{max-width:100%;flex:none;white-space:normal;min-height:34px;height:auto}
+#biz button:not(.bzLine,.bzPartner,.bzStat){width:auto;display:inline-flex;align-items:center;gap:7px;font-size:13px}
+#biz svg{flex:none}
+#biz small{font-size:12px;line-height:1.48;color:var(--dim);display:block;letter-spacing:normal}
+#biz label{display:grid;gap:6px;font-size:13px}
+#biz select,#biz input:not([type=checkbox]){font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:9px 11px;width:100%;max-width:100%;text-overflow:ellipsis}
+#biz #bizScope{flex:1;max-width:410px;min-width:160px;margin-right:auto}
+#biz .bzCheck,.bzBar,.bzDoc,.bzEmpty{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#biz .bzCheck input{width:17px;height:17px}
+#biz .bzTab,#biz .bzChip{padding:6px 11px;color:var(--dim);border:1px solid transparent;border-radius:10px}
+#biz .bzChip{border-radius:30px;font-size:12px!important;min-height:30px}
+#biz .use,#biz button:hover:not(.primary){color:var(--mint);background:var(--bzTint)}
+#biz .use{border-color:var(--bzLine)}
+#biz .bzHero{background:radial-gradient(ellipse at 100% 0%,var(--bzTint),transparent 72%),var(--bg);border:1px solid var(--bzLine);border-radius:18px;padding:20px 23px;gap:7px}
+#biz .bzHero>small:first-child{color:var(--mint);letter-spacing:.07em;font-weight:600}
+#biz .bzHero h3{font-size:clamp(19px,2vw,24px);text-wrap:balance;line-height:1.2}
+#biz .bzHero .bzBar{margin-top:7px}
+.bzGrid,.bzStats,.bzStep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.bzStep{margin:6px 0}
+.bzBreak summary{color:var(--dim);cursor:pointer;font-weight:500;font-size:13px}
+.bzBreak summary:hover{color:var(--mint)}
+.bzStats{grid-template-columns:.79fr 1.25fr 1.25fr 1fr;gap:8px}
+#biz :is(.bzStat,.bzQuote){display:grid;gap:7px;align-content:start;padding:13px;text-align:left;border-radius:13px;border:1px solid var(--line);background:var(--bg)}
+#biz .bzStat b{font-size:17px;letter-spacing:-.015em;line-height:1.26}
+#biz .bzDoc{padding:10px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+#biz :is(.bzPartner,.bzLine){display:grid;grid-template-columns:minmax(80px,.8fr) minmax(120px,3fr) minmax(65px,1.2fr) 20px;align-items:center;gap:10px;width:100%;text-align:left;padding:12px;font-size:14px;border-bottom:1px solid var(--line)}
+#biz .bzLine>b{text-align:right}
+#biz .bzPartner{grid-template-columns:24px 1fr auto 20px}
+#biz .bzWhen{font-size:13px}
+#biz .bzEmpty{justify-content:center;padding:28px 16px;color:var(--dim)}
+#biz .bad,#biz .bad small{color:light-dark(#a33b2c,#ff9883)}
+#biz .good{color:light-dark(#167053,#71d6ad)}
+#biz .soon,#bizStatus{color:var(--mint)}
+.bzCal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:4px}
+#biz .bzCal button{justify-content:space-between;background:var(--bg);min-height:42px}
+#bizDot{width:7px;height:7px;background:var(--mint);border-radius:50%;margin-left:auto}
+@media(max-width:760px){
+ .bzStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #biz .bzBar{gap:6px}
+ #biz .bzLine{grid-template-columns:65px 1fr 90px 16px;padding:10px 3px}
+ #biz .bzGrid,#biz .bzStep{grid-template-columns:minmax(0,1fr)}
+ #biz .bzCal button{padding:6px}
+}
+/* Month view: the current date and the day filter are separate states. */
+#biz .bzMonthHead,#biz .bzMonthTools,#biz .bzAgendaHead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#biz .bzMonthHead h3{text-align:center;min-width:154px;font-weight:540}
+#biz .bzMonthHead .bzMonthArrow,#biz .bzMonthTools .bzMonthArrow{width:35px;height:35px;justify-content:center;padding:0;border:1px solid transparent;border-radius:10px}
+#biz .bzMonthHead #bizToday{margin-right:auto}
+#biz #bizDayBasis{width:auto;max-width:min(100%,246px);padding:8px 10px;font-size:13px}
+#biz .bzMonthTools{gap:15px}
+#biz .bzMonthSearch{display:flex;align-items:center;gap:9px;flex:1 1 218px;min-width:0;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--dim);padding:1px 3px 1px 12px}
+#biz .bzMonthSearch:focus-within{border-color:var(--mint)}
+#biz #bizDayQuery{flex:1;border:none;height:36px;background:transparent;font-size:14px;padding:5px 0;color:var(--ink);box-shadow:none;outline:none}
+#biz .bzMonthTools .bzCheck{font-size:13px;font-weight:400;color:var(--dim);gap:7px}
+#biz .bzMonthTools .bzCheck input{accent-color:var(--mint)}
+#biz #bizGrid{gap:5px}
+#biz #bizGrid>small{padding-bottom:3px}
+#biz #bizGrid button{display:flex;justify-content:space-between;align-items:center;border:1px solid transparent;border-radius:11px;padding:5px 9px;min-width:0;min-height:38px;gap:2px}
+#biz #bizGrid button[aria-current=date] span{font-weight:650;color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+#biz #bizGrid button[aria-pressed=true]{background:var(--bzTint);border-color:var(--mint);color:var(--ink)}
+#biz #bizGrid button:focus-visible,#biz .bzMonthArrow:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+#biz #bizGrid button b:not(:empty){display:inline-flex;justify-content:center;align-items:center;font-size:12px;line-height:1.35;min-width:21px;padding:2px 5px;border-radius:20px;background:color-mix(in srgb,currentColor 9%,transparent);font-weight:550}
+#biz #bizGrid .waiting{color:var(--mint)}
+#biz .bzAgendaHead{margin-top:4px;min-height:34px}
+#biz .bzAgendaHead>strong{margin-right:4px;font-size:15px;font-weight:550}
+#biz .bzAgendaHead #bizMonthCount{margin-left:auto;white-space:pre-wrap}
+#biz #bizAllDays{min-height:30px;font-size:12px;padding:4px 10px}
+#biz #bizDays .bzLine{border-radius:10px}
+#biz .bzLine .good small{color:inherit}
+@media(max-width:790px){
+ #biz .bzMonthHead{gap:6px}
+ #biz .bzMonthHead h3{min-width:136px;font-size:15px}
+ #biz #bizGrid{gap:4px}
+ #biz #bizGrid button{padding:5px 6px}
+ #biz .bzMonthTools{gap:9px}
+}
+@media(max-width:550px){
+ #biz #bizGrid button{flex-direction:column;padding:5px 2px;min-height:51px}
+ #biz .bzMonthTools .bzCheck{font-size:12px}
+}
+
+/* The same grid stays under the pointer as filters change the number of rows. */
+dialog:has(#bizGrid){height:min(910px,94vh);align-content:start}
+#biz:has(#bizGrid),#bizContent:has(#bizGrid){align-content:start}
+@media(max-height:800px){
+ dialog:has(#bizGrid){padding-block:15px}
+ #biz:has(#bizGrid){margin-top:10px;gap:9px}
+ #bizContent:has(#bizGrid){gap:8px}
+ #biz:has(#bizGrid) #bizTop{gap:6px;padding-bottom:6px}
+ #biz #bizGrid{gap:3px}
+ #biz #bizGrid button{min-height:30px;padding-block:3px}
+ #biz .bzAgendaHead{margin-top:0}
+ #biz #bizDays .bzLine{padding-block:8px}
+}

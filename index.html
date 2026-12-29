@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Singular HAOS · Движение денег</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101113;color:#f6f5ef;font:16px/1.5 system-ui;margin:0}
+main{margin:9vh auto;max-width:880px;padding:0 5vw}
+header,section,.row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.045em;margin:.6em 0}
+label,small{font-size:14px;color:#bebfc5}
+b,output{font-variant-numeric:tabular-nums}
+select{font:inherit;border-radius:12px;background:#1e2024;color:inherit;padding:9px 16px;border:1px solid #484848}
+section{margin-bottom:32px;align-items:stretch}
+section>div{padding:18px;flex:1 1 170px;background:#191a1d;border:1px solid #303135;border-radius:18px}
+section>div:last-child{background:#242019;color:#fbd395;border-color:#544633}
+output{display:block;font-size:24px;font-weight:600}
+.row{border-top:1px solid #333;padding:16px 0}
+.row small{display:block}
+header strong{color:#efc88b;letter-spacing:.03em}
+</style>
+<main>
+<header><strong>Singular HAOS</strong><small>Локальный пример · вымышленные данные</small></header>
+<header><h1>Движение денег</h1><label>Месяц <select id="month"><option value="12">Декабрь</option><option value="11">Ноябрь</option></select></label></header>
+<section aria-live="polite">
+<div><small>Поступления</small><output id="plus"></output></div>
+<div><small>Расходы</small><output id="minus"></output></div>
+<div><small>Изменение за месяц</small><output id="delta"></output></div>
+</section>
+<div id="rows"></div>
+</main>
+<script src="ui/biz-core.js"></script><script src="ui/biz-forecast.js"></script>
+<script src="ui/today-core.js"></script><script src="preview.js"></script>
+</html>

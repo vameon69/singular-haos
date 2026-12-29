@@ -1,0 +1,329 @@
+.page:has(#appsPanel){max-width:1060px;padding-top:clamp(22px,5vh,56px)}
+.page:has(#appsPanel)>h1{font-size:31px;letter-spacing:-.045em;margin-bottom:15px}
+#appsPanel,#acDetails{--acFill:color-mix(in srgb,var(--mint) 9%,transparent);--acPanel:color-mix(in srgb,var(--panel) 78%,var(--bg));font-size:14px}
+#appsPanel button,#acDetails button{gap:7px;line-height:1.35;font-weight:500}
+#acDetails p,#appsPanel p{color:var(--dim);line-height:1.55;font-size:14px;overflow-wrap:anywhere;margin:5px 0}
+#appsPanel svg,#acDetails svg{width:17px;height:17px;flex-shrink:0}
+.acNav,.acSearch,.acFilters,.acBar,.acHead,.acTile,.acLaunch,.acWindow,.acWatch,.acRisk{display:flex;align-items:center;gap:8px}
+.acNav{border-bottom:1px solid var(--line);margin-bottom:21px;gap:22px}
+.acNav>span{flex:1}
+#appsPanel .acNav button{border-radius:0;padding:11px 2px 14px;border-bottom:2px solid transparent}
+#appsPanel .acNav button:is(.on,:hover){color:var(--mint);border-color:var(--mint);background:transparent}
+.acSearch{padding:5px 7px 5px 16px;border:1px solid var(--line);border-radius:13px;background:var(--acPanel);color:var(--dim)}
+.acSearch:focus-within{border-color:color-mix(in srgb,var(--mint) 52%,transparent)}
+#appsPanel .acSearch input{flex:1;min-width:0;width:100%;color:var(--ink);font-size:15px;margin:0;border:0;background:none;padding:6px;outline:none;box-shadow:none}
+#appsPanel .acSearch button{white-space:nowrap;font-size:13px}
+#appsPanel .acHead,#acDetails .acHead{font-size:14px;color:var(--ink);margin:24px 0 11px}
+.acHead strong{font-weight:560}.acHead span{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.acGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}
+.acTile,.acWindow{background:var(--acPanel);border:1px solid var(--line);border-radius:14px;gap:1px;padding:4px 6px 4px 4px;min-width:0;transition:border-color .15s ease}
+.acTile:hover,.acWindow:hover{border-color:color-mix(in srgb,var(--mint) 32%,transparent)}
+#appsPanel .acLaunch,#appsPanel .acWindow button:first-child{justify-content:flex-start;gap:12px;text-align:left;color:var(--ink);min-width:0;flex:1;padding:11px 6px 11px 11px}
+.acTile span,.acWindow span,.acRisk span{min-width:0}
+#appsPanel b,.acRisk b{font-size:14px;color:var(--ink);font-weight:520;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#appsPanel small{display:block;font-size:12px;line-height:1.5;margin-top:2px;color:var(--dim)}
+#appsPanel .acGlyph{width:37px;height:37px;background:var(--acFill);display:grid;place-items:center;color:var(--mint);border-radius:10px;flex-shrink:0}
+#appsPanel .acGlyph:has(img){background:transparent}
+#appsPanel .acGlyph img{width:32px;height:32px;object-fit:contain}
+#appsPanel .acGlyph svg{width:20px;height:20px}
+#appsPanel .acTile>button:not(:first-child){padding:7px}
+#appsPanel .acTile .acPin{opacity:.32}
+#appsPanel .acTile:is(:hover,:focus-within) .acPin{opacity:1}
+#appsPanel .acFav svg{fill:var(--mint);color:var(--mint)}
+.acFilters{margin-top:25px}
+#appsPanel .acFilters button,#appsPanel .acMore{font-size:13px;padding:7px 11px;border-radius:19px}
+.acFilters .on,.acOn,#appsPanel .acNew{background:var(--acFill);color:var(--mint)}
+#appsPanel .acNew{margin-top:18px}
+#acWin{position:relative}
+#appsPanel .acMore{position:absolute;top:-5px;right:0;padding:5px}
+.acWindows{display:grid;gap:7px}
+.acWindow{padding:4px 9px 4px 4px}
+#appsPanel .acWindow button:first-child svg{color:var(--mint)}
+#appsPanel .acMin button:first-child svg{color:var(--dim)}
+.acBar{flex-wrap:wrap;margin-top:18px}
+.acShield{display:flex;align-items:flex-start;gap:22px;background:linear-gradient(108deg,var(--acFill),var(--acPanel) 75%);padding:26px;border:1px solid var(--line);border-radius:20px}
+#appsPanel .acShield h2{font-size:21px;letter-spacing:-.02em;font-weight:550;margin:0 0 8px}
+.acSeal{display:grid;place-items:center;color:var(--mint);width:56px;height:56px;background:var(--acFill);border-radius:19px;flex-shrink:0}
+#appsPanel .acSeal svg{width:30px;height:30px}
+.acRisk,.acHint{color:var(--dim);font-size:14px;line-height:1.6;overflow-wrap:anywhere;padding:17px 19px;border:1px solid var(--line);border-radius:13px;margin:14px 0}
+.acRisk{background:var(--acFill);align-items:flex-start;gap:13px}
+.acRisk svg{margin-top:3px;color:var(--mint)}
+#appsPanel .acWatch{justify-content:space-between;gap:18px;padding-block:9px}
+#appsPanel .acWatch small{font-size:14px}
+.acWatch button{flex-shrink:0}
+.acBadge:not([hidden]){margin-left:auto;background:var(--mint);color:var(--bg);font-size:11px;line-height:19px;font-weight:650;border-radius:14px;min-width:19px;text-align:center;padding-inline:4px}
+@media(max-width:1040px){.acGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.acStrip>.acWindow:nth-child(3){display:none}}
+@media(max-width:620px){.acGrid{grid-template-columns:1fr}.acSeal{display:none}.acNav{gap:9px}.acNav button svg{display:none}.acNav button:last-child svg{display:inline}}
+.acFilters{flex-wrap:wrap;gap:6px 7px}
+#acFilterArea{padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:20px}
+#appsPanel .acTopFilters{margin-top:16px}
+#appsPanel .acFilters button{border-radius:10px;gap:7px;padding:8px 11px;white-space:nowrap;font-size:13px}
+#appsPanel .acFilters button span{font-variant-numeric:tabular-nums;font-size:12px;opacity:.7;font-weight:480}
+#appsPanel .acFilters button.on span{opacity:1}
+#appsPanel .acCategories{margin-top:8px;gap:4px 2px}
+#appsPanel .acCategories button{font-size:12px;padding:6px 9px}
+#appsPanel .acFilters .acUsage{margin-left:auto;border:1px solid var(--line);font-size:12px}
+#appsPanel .acFilters .acUsage svg{color:var(--mint)}
+.acExplain{padding:13px 10px 0;color:var(--dim);line-height:1.45;font-size:13px}
+.acStats{border:1px solid var(--line);background:var(--acPanel);padding:16px;border-radius:15px;margin:18px 0}
+.acStatTitle{display:flex;align-items:center;gap:9px;font-weight:550;margin-bottom:9px}
+.acStatTitle svg{color:var(--mint)}
+.acNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-block:16px}
+.acNumbers strong{font-size:21px;font-weight:500;letter-spacing:-.03em}
+#acDetails .acStats small,#acDetails .acStats .outline{margin-top:7px}
+.acRemove,.acCert{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+#acDetails .acRemove button{color:#f1ad96;padding-left:0}
+.light #acDetails .acRemove button{color:#a83716}
+.acCert summary{cursor:pointer;color:var(--dim);font-size:13px}
+#acDetails .acCert p{font-size:12px;user-select:text}
+dialog:has(#acDetails){width:min(94vw,600px);max-height:91vh;overflow:auto}
+@media(max-width:820px){#appsPanel .acFilters .acUsage{margin-left:0}#appsPanel .acFilters button{padding:7px 8px;font-size:12px}}
+
+#appsPanel .acFace{position:relative;display:grid;width:34px;height:34px;flex:0 0 34px;place-items:center}
+.acFace img{width:31px;height:31px;object-fit:contain}
+#appsPanel .acFace i{width:33px;height:33px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--mint) 10%,var(--acPanel));color:var(--mint);font-size:15px;font-weight:600;font-style:normal;letter-spacing:-.04em}
+#appsPanel .acFace.site img{position:absolute;bottom:-3px;right:-4px;width:17px;height:17px;box-sizing:content-box;padding:2px;background:var(--acPanel);border-radius:50%}
+
+#appsPanel .acFace i svg{width:21px;height:21px;stroke-width:1.8}
+
+/* Keyboard focus, consistent field treatment and window list. */
+#appsPanel :is(.acNav,.acFilters,.acGrid,.acWindows,.acHint) button:focus-visible,
+#appsPanel #acBody>.acSearch button:focus-visible{outline:2px solid var(--mint);outline-offset:1px;scroll-margin-block:90px}
+#appsPanel .acNav button:focus-visible{border-radius:8px}
+#appsPanel #acBody>.acSearch{min-height:44px;padding:3px 7px 3px 15px}
+#appsPanel #acBody>.acSearch:focus-within{outline:2px solid var(--mint);outline-offset:-2px}
+#appsPanel #acBody>.acSearch input{background:transparent;outline:0;box-shadow:none;min-width:0;max-width:none;font-size:15px}
+#appsPanel .acSearch kbd{margin:0 7px;color:var(--dim);font-size:11px;font-family:inherit;white-space:nowrap;border:1px solid var(--line);border-radius:6px;padding:2px 5px}
+#appsPanel .acWindowFilters{margin:12px 0 15px;gap:4px}
+#appsPanel .acWindowFilters button{border-radius:18px}
+#appsPanel .acWindows{grid-template-columns:minmax(0,1fr);gap:8px}
+#appsPanel .acWindows .acWindow{padding:3px 9px 3px 3px;background:var(--acPanel);border-radius:13px}
+#appsPanel .acWindows .acWindow button:first-child{padding:9px 10px 9px 11px;gap:15px}
+#appsPanel .acWindows .acWindow button:last-child{padding:9px;flex-shrink:0}
+#appsPanel .acWindows b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere;text-align:left}
+#appsPanel .acWindows .acWindow button:first-child:focus-visible b{-webkit-line-clamp:unset}
+#appsPanel .acWindows .acFace{flex-basis:36px;width:36px;height:36px}
+#appsPanel .acWindow.acMin small{font-weight:400}
+#appsPanel .acEmpty{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#appsPanel .acEmpty button{color:var(--mint)}
+#appsPanel .acTopFilters{margin-top:12px}
+#appsPanel .acFilters button:not(.on) span{opacity:1}
+#appsPanel .acTile .acPin{opacity:.72}
+#appsPanel .acTile:is(:hover,:focus-within) .acPin{opacity:1}
+#appsPanel .acPair{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 7px;flex-wrap:wrap}
+#appsPanel #acLibrary .acPair .acHead{margin:0}
+#appsPanel .acPair .acNew{margin:0;font-size:12px;line-height:1.5;padding:6px 10px;border-radius:10px}
+#appsPanel .acTile .acLaunch:focus-visible b{white-space:normal;overflow-wrap:anywhere}
+#appsPanel .acCategories{margin-top:5px;gap:2px}
+#appsPanel .acCategories button{font-size:13px;padding:6px 8px}
+#appsPanel #acFilterArea{padding-bottom:11px;margin-bottom:15px}
+#appsPanel #acLibrary .acHead,#appsPanel #acWin .acHead{margin:18px 0 9px}
+#appsPanel .acTile button[aria-disabled="true"]{opacity:.7}
+@media(max-width:820px){
+ #appsPanel .acTopFilters{gap:4px}
+ #appsPanel .acCategories button{padding:6px 7px}
+ #appsPanel .acTopFilters button.acUsage{margin-left:auto}
+}
+
+/* Windows workspace */
+header .acQuickView{width:34px;height:34px;flex:none;padding:0;color:var(--dim);border-radius:10px}
+header .acQuickView:hover,header .acQuickView:focus-visible,body:has(.acOverview) header .acQuickView{background:color-mix(in srgb,var(--mint) 10%,transparent);color:var(--mint)}
+header .acQuickView svg{width:18px;height:18px;color:inherit}
+#startupPref{display:flex;align-items:center;gap:15px;padding:20px 22px;margin:0 0 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(115deg,color-mix(in srgb,var(--mint) 5%,var(--panel)),var(--panel) 56%)}
+#startupPref .startSymbol{flex:none;width:42px;height:42px;display:grid;place-items:center;background:color-mix(in srgb,var(--mint) 11%,transparent);color:var(--mint);border-radius:13px}
+#startupPref .startSymbol svg{width:20px;height:20px}
+#startupPref .startCopy{flex:1;min-width:0}
+#startupPref strong{font-size:16px;font-weight:570;letter-spacing:-.015em}
+#startupPref #loginNote{display:block;font-size:13px;line-height:1.45;margin:4px 0 0;color:var(--dim)}
+#startupPref .startToggle{position:relative;display:flex;flex:none;padding:4px 0;margin:0;cursor:pointer}
+#startupPref .startToggle input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+#startupPref .startToggle span{width:41px;height:24px;border-radius:20px;display:flex;align-items:center;background:color-mix(in srgb,var(--dim) 44%,var(--bg));pointer-events:none;transition:background .22s}
+#startupPref .startToggle span:before{content:"";width:18px;height:18px;border-radius:50%;margin-left:3px;background:var(--panel);box-shadow:0 1px 3px #0002;transition:transform .24s cubic-bezier(.2,.75,.2,1)}
+#startupPref .startToggle input:checked+span{background:var(--mint)}
+#startupPref .startToggle input:checked+span:before{transform:translateX(17px)}
+#startupPref .startToggle input:focus-visible+span{outline:2px solid var(--mint);outline-offset:3px}
+#startupPref .startToggle input:disabled+span{opacity:.55}
+#startupPref .startModes,#appsPanel .acLayout{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:12px;border:1px solid var(--line);background:var(--bg);flex:none}
+#appsPanel .acLayout{background:transparent}
+#startupPref .startModes button,#appsPanel .acLayout button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-weight:500;font-size:13px;line-height:1.3;padding:7px 11px;gap:7px;border-radius:9px;color:var(--dim)}
+#startupPref .startModes button svg,#appsPanel .acLayout button svg{width:15px;height:15px}
+#startupPref .startModes button[aria-pressed=true],#appsPanel .acLayout button[aria-pressed=true]{background:color-mix(in srgb,var(--mint) 11%,transparent);color:var(--mint)}
+#startupPref .startModes button:disabled{opacity:.57;cursor:default}
+#appsPanel #acWindowModes{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0 18px}
+#appsPanel #acWindowModes .acWindowFilters{margin:0}
+#appsPanel .acWindows.acOverview{grid-template-columns:repeat(auto-fill,minmax(min(276px,100%),1fr));gap:14px}
+#appsPanel .acOverview .acWindow{position:relative;display:block;min-width:0;padding:0;border-radius:16px;background:var(--acPanel);transition:border-color .18s,box-shadow .2s}
+#appsPanel .acOverview .acWindow:hover,#appsPanel .acOverview .acWindow:focus-within{border-color:color-mix(in srgb,var(--mint) 55%,var(--line));box-shadow:0 7px 23px #0000000c}
+#appsPanel .acOverview .acWindow button:first-child{display:flex;flex-direction:column;padding:6px;gap:0;border-radius:15px;width:100%;align-items:stretch;background:transparent}
+#appsPanel .acOverview .acWindow button:last-child{position:absolute;bottom:15px;right:10px;padding:8px;border-radius:10px;color:var(--dim)}
+#appsPanel .acOverview .acWindow button:last-child:hover{color:var(--mint);background:var(--acFill)}
+#appsPanel .acOverview .acStage{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:11px;background:color-mix(in srgb,var(--bg) 75%,var(--line));aspect-ratio:1.9;width:100%}
+#appsPanel .acOverview .acSurface{position:absolute;inset:5px;pointer-events:none}
+#appsPanel .acOverview .acCaption{display:flex;align-items:center;gap:10px;padding:10px 40px 5px 7px}
+#appsPanel .acOverview .acCaption .acWinText{flex:1;min-width:0}
+#appsPanel .acOverview .acCaption b{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#appsPanel .acOverview .acCaption .acFace{width:32px;height:32px;flex-basis:32px}
+#appsPanel .acOverview .acCaption .acFace img{max-width:27px;max-height:27px}
+#appsPanel .acOverview .acCaption .acFace i{width:28px;height:28px;border-radius:8px;font-size:13px}
+#appsPanel .acOverview .acCaption small{display:flex;gap:6px;align-items:center;margin-top:1px}
+#appsPanel .acOverview .acCaption small:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint)}
+#appsPanel .acOverview .acMin .acCaption small:before{background:transparent;box-shadow:inset 0 0 0 1px var(--dim)}
+#appsPanel .acOverview .acBackdrop{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 50% 108%,color-mix(in srgb,var(--mint) 11%,transparent),transparent 75%)}
+#appsPanel .acOverview .acBackdrop:before,#appsPanel .acOverview .acBackdrop:after{content:"";position:absolute;width:60%;aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--mint) 9%,transparent);z-index:-1}
+#appsPanel .acOverview .acBackdrop:after{width:39%}
+#appsPanel .acOverview .acBackdrop .acFace{transform:scale(1.45);transition:transform .2s}
+
+#appsPanel .acOverview .acLive .acBackdrop{display:none}
+#appsPanel .acOverview .acSwitching{box-shadow:0 0 0 3px var(--acFill);border-color:var(--mint)}
+#appsPanel .acLaunching{border-color:var(--mint);background:var(--acFill)}
+#appsPanel .acLaunching .acGlyph{opacity:.45}
+.acOpening{position:fixed;z-index:3000;inset:auto auto 38px 50%;transform:translateX(-50%);pointer-events:none;display:flex;align-items:center;gap:12px;max-width:70vw;padding:8px 20px 8px 10px;isolation:isolate;transition:opacity .22s,transform .22s}
+.acOpening:before{position:absolute;content:"";inset:0;background:var(--panel);box-shadow:0 12px 40px #0002;border:1px solid color-mix(in srgb,var(--mint) 30%,var(--line));border-radius:32px;z-index:-1;animation:acArrive .26s .1s both}
+.acOpening span+span{animation:acArrive .26s .14s both;font-size:14px;color:var(--ink);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.acOpeningMark{position:relative;display:grid;place-items:center;flex:none;width:38px;height:38px;color:var(--mint)}
+.acOpeningMark:before{position:absolute;content:"";inset:0;border:1.5px solid transparent;border-radius:50%;border-top-color:var(--mint);border-right-color:var(--mint);animation:acTurn 1s infinite linear}
+.acOpeningMark :is(img,svg){width:25px;height:25px;object-fit:contain}
+.acOpening.acLeaving{opacity:0;transform:translate(-50%,-10px) scale(.96)}
+.acOpening.acLaunched .acOpeningMark:before{animation:none;border-color:var(--mint)}
+@keyframes acTurn{to{transform:rotate(360deg)}}
+@keyframes acArrive{from{opacity:0;transform:translateY(7px) scale(.93)}}
+@media(max-width:1050px){#startupPref{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;padding:16px}#startupPref .startToggle{grid-column:3;grid-row:1}#startupPref .startModes{grid-column:2/4;justify-self:start}}
+@media(max-width:830px){#appsPanel .acWindows.acOverview{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}#appsPanel #acWindowModes{justify-content:flex-start;gap:6px}}
+@media(max-width:540px){#startupPref .startModes{grid-column:1/-1}#startupPref .startSymbol{display:none}#startupPref{grid-template-columns:1fr auto}}
+@media(prefers-reduced-motion:reduce){.acOpening,.acOpening *,.acOpening:before,.acOpeningMark:before,#startupPref .startToggle span,#startupPref .startToggle span:before,#appsPanel .acOverview .acFace{animation:none!important;transition:none!important}}
+
+
+#appsPanel .acCategories{gap:6px 7px}#appsPanel .acTile,#appsPanel .acWindow{gap:5px}
+
+/* App library. Reserve one stable row for filters and let users reveal more categories once. */
+#appsPanel{container:library / inline-size}
+.page:has(#appsPanel)>h1{font-weight:570;letter-spacing:-.038em}
+#appsPanel .acNav{gap:clamp(7px,2cqi,21px);margin-block-end:18px}
+#appsPanel .acNav button{padding:11px 3px 13px;white-space:nowrap}
+#appsPanel .acNav button:not(.on):hover{color:var(--ink);border-color:var(--edge)}
+#appsPanel .acNav button[data-op=refresh]{border:none;padding:8px;min-width:34px;border-radius:50%}
+#appsPanel .acNav button[data-op=refresh]:hover{background-color:var(--hover)}
+#appsPanel .acSearch{background:var(--control);border-radius:16px;min-height:46px;gap:9px;border-color:var(--edge)}
+#appsPanel #acBody>.acSearch{min-height:46px}
+#appsPanel .acSearch input::placeholder{color:var(--dim)}
+#appsPanel .acSearch button{border-radius:10px;min-height:33px;padding-inline:12px}
+#appsPanel .acSearch :is(input,button):focus-visible{outline-offset:-2px}
+#appsPanel #acFilterArea{padding-bottom:0;border-bottom:0;margin-bottom:18px}
+#appsPanel #acSections[hidden]{display:none}
+#appsPanel .acTopFilters{gap:5px;margin-top:11px}
+#appsPanel .acTopFilters button,#appsPanel .acWindowFilters button{border-radius:18px;font-size:13px;min-height:35px;padding:8px 12px;gap:8px}
+#appsPanel :is(.acFilters,.acLayout) button:is(.on,[aria-pressed=true]){color:var(--ink);background:var(--sel);box-shadow:0 0 0 1px var(--line),0 1px 4px #00000008;}
+#appsPanel :is(.acFilters,.acLayout) button:is(.on,[aria-pressed=true]) :is(span,svg){color:var(--mint)}
+#appsPanel .acFilters .acChooser{margin-inline-start:auto}
+#appsPanel .acFilters .acChooser svg{width:14px;height:14px}
+#appsPanel .acFilters .acChooser[aria-expanded=true] svg{rotate:180deg}
+#appsPanel .acTopFilters .acUsage{border-color:transparent;margin-inline-start:auto;padding-inline:10px;gap:7px}
+#appsPanel .acTopFilters .acChooser+.acUsage{margin-inline-start:1px}
+#appsPanel .acCategories{margin-top:10px;padding:8px;background:var(--control);border:1px solid var(--line);border-radius:16px;gap:5px}
+#appsPanel .acCategories button{padding:7px 10px;min-height:32px}
+#appsPanel .acFilters button:not(.on):hover{background:var(--hover);color:var(--ink)}
+#appsPanel .acGrid:not(.acStrip){grid-template-columns:repeat(auto-fill,minmax(min(238px,100%),1fr));gap:10px}
+#appsPanel .acStrip{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#appsPanel .acStrip .acWindow{display:flex}
+#appsPanel :is(.acTile,.acStrip .acWindow){padding:4px 6px 4px 4px;gap:2px;background:var(--control);border:1px solid var(--line);border-radius:17px;align-items:center}
+#appsPanel .acTile .acLaunch,#appsPanel .acStrip .acWindow button:first-child{gap:10px;padding:8px 4px 8px 8px;min-height:58px;border-radius:12px}
+#appsPanel .acTile .acLaunch .acGlyph{width:35px;height:35px;border-radius:11px}
+#appsPanel .acTile .acLaunch b,#appsPanel .acWindows:not(.acOverview) .acWindow button:first-child b{font-weight:550;letter-spacing:-.012em}
+#appsPanel .acTile .acLaunch:focus-visible b{white-space:nowrap}
+#appsPanel .acTile small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appsPanel .acTile>button:not(:first-child),#appsPanel .acStrip .acWindow>button:last-child{padding:6px;height:32px;width:30px;min-width:30px;border-radius:11px}
+#appsPanel .acTile>button:not(:first-child) svg{width:16px;height:16px}
+#appsPanel .acTile .acPin{opacity:.83}
+#appsPanel .acTile .acPin:focus-visible{opacity:1}
+#appsPanel .acTile .acPin:hover svg{color:var(--mint)}
+#appsPanel #acLibrary .acHead,#appsPanel #acWin .acHead{margin:22px 0 10px;gap:9px;min-height:23px}
+#appsPanel .acHead strong{font-weight:560;font-size:15px;letter-spacing:-.02em}
+#appsPanel .acMore{top:-3px}
+#appsPanel .acPair{margin:16px 0 10px}
+#appsPanel #acLibrary .acPair .acHead{margin:0}
+#appsPanel .acPair .acNew{border-radius:14px;gap:7px}
+#appsPanel .acPair .acNew:hover{background:color-mix(in srgb,var(--mint) 15%,transparent)}
+#appsPanel .acWindows:not(.acOverview) .acWindow{border-color:transparent;border-radius:15px;background:var(--control)}
+#appsPanel .acWindows:not(.acOverview) .acWindow button:first-child:focus-visible b{-webkit-line-clamp:2}
+#appsPanel .acWindows:not(.acOverview) .acWindow button:first-child{min-height:57px;gap:12px}
+#appsPanel :is(.acTile,.acStrip .acWindow,.acWindows:not(.acOverview) .acWindow):is(:hover,:focus-within){background-color:var(--panel);border-color:var(--edge);box-shadow:0 4px 14px #0000000a,inset 0 1px var(--glint)}
+#appsPanel :is(.acTile,.acStrip .acWindow,.acWindows:not(.acOverview) .acWindow) button:first-child:hover{background-color:transparent}
+#appsPanel .acLayout{border-radius:17px;background-color:var(--control)}
+#appsPanel .acLayout button{border-radius:13px}
+#appsPanel .acEmpty{padding:22px;border-radius:17px;background:var(--control)}
+@container library (max-width:860px){
+ #appsPanel .acTopFilters .acUsage{font-size:0;gap:0;width:35px;height:35px;padding:0;justify-content:center}
+ #appsPanel .acTopFilters button,#appsPanel .acWindowFilters button{gap:6px;padding-inline:10px}
+ #appsPanel .acNav button svg{display:none}
+ #appsPanel .acNav button:last-child svg{display:inline}
+}
+@container library (max-width:728px){
+ #appsPanel .acStrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #appsPanel .acStrip>.acWindow:nth-child(3){display:none}
+ #appsPanel .acTopFilters button,#appsPanel .acWindowFilters button{gap:6px;padding:7px 9px;font-size:12.5px}
+ #appsPanel .acTopFilters{gap:4px}
+ #appsPanel .acTopFilters button[data-op=filter] svg{display:none}
+ #appsPanel .acNav{gap:12px}
+}
+@container library (max-width:570px){
+ #appsPanel .acTopFilters .acUsage{margin-left:0}
+ #appsPanel .acTopFilters .acChooser{margin-left:0}
+ #appsPanel .acNav{gap:7px;flex-wrap:wrap}
+ #appsPanel .acNav button{font-size:13px}
+}
+@container library (max-width:480px){
+ #appsPanel .acStrip{grid-template-columns:1fr}
+ #appsPanel .acNav>span{display:none}
+}
+
+/* Publisher, path and warnings precede all launch actions. */
+body dialog:has(#acDetails){width:min(94vw,608px);scrollbar-gutter:stable;max-height:92vh;padding:22px 18px 20px 25px}
+dialog:has(#acDetails)>.flex{align-items:center;gap:12px;margin-bottom:17px}
+dialog #acDetailTitle{margin:0;line-height:1.35;font-size:19px;font-weight:560;letter-spacing:-.022em;overflow-wrap:anywhere;min-width:0}
+dialog:has(#acDetails)>.flex button{flex:none}
+dialog:has(#acDetails)>.flex .acGlyph{width:37px;height:37px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--control);color:var(--mint)}
+dialog:has(#acDetails)>.flex .acGlyph img{width:33px;height:33px}
+dialog .acOrganize{display:flex;align-items:center;gap:12px 15px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+dialog .acOrganize .acChoose{flex:1 1 auto;margin:0;gap:12px;justify-content:flex-start;font-size:13px;color:var(--dim)}
+dialog .acOrganize #acSection{margin:0;flex:1;min-width:140px;max-width:100%;min-height:38px;border-radius:12px}
+dialog .acOrganize #acVisibility{font-size:13px;min-height:38px;padding:8px 12px;border-radius:12px;gap:8px}
+#acDetails .acHead{margin:15px 0 3px;font-size:12.5px;color:var(--dim);font-weight:480}
+#acDetails .acHead strong{font-weight:500}
+#acDetails>p{margin:3px 0 0;color:var(--ink);user-select:text;line-height:1.4}
+#acDetails>p[dir=ltr]{font-size:13px}
+#acDetails .acSignature{color:var(--dim);display:block;font-size:13px;margin:3px 0}
+#acDetails .acBar{margin:17px 0 12px;gap:10px}
+#acDetails .acBar button{min-height:39px;width:auto;margin:0;padding:10px 15px;border-radius:13px}
+#acDetails .acStats{margin:18px 0 15px;padding:15px 17px;background:var(--control);border-radius:17px}
+#acDetails .acStatTitle{margin-bottom:9px}
+#acDetails .acNumbers{margin:13px 0}
+#acDetails .acStats small{font-size:12.5px;line-height:1.45}
+#acDetails .acStats .acNumbers small{display:block;margin:2px 0 0}
+#acDetails .acNumbers strong{font-size:21px;font-weight:550}
+#acDetails .acStats>small{display:block;margin:4px 0 0}
+#acDetails .acRemove{margin-top:15px;padding-top:10px}
+#acDetails .acRemove button{padding-left:10px;gap:8px;font-size:13px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ html:not(.simpleSurface) #appsPanel :is(.acTile,.acStrip .acWindow,.acWindows:not(.acOverview) .acWindow){transition:background-color .19s var(--ease),box-shadow .2s var(--ease),border-color .17s var(--ease)}
+ html:not(.simpleSurface) #appsPanel :is(.acNav,.acFilters,.acTile,.acWindow:not(.acOverview .acWindow)) button{transition:color .15s var(--ease),background-color .16s var(--ease)}
+ html:not(.simpleSurface) #appsPanel :is(.acTile,.acWindow:not(.acOverview .acWindow)) button:first-child:hover{background-image:radial-gradient(ellipse 105px 44px at var(--ray-x,50%) var(--ray-y,50%),var(--shine),transparent)}
+ html:not(.simpleSurface) #appsPanel :is(.acTile,.acWindow:not(.acOverview .acWindow)) button:first-child :is(.acGlyph,.acFace){transition:none}
+
+ html:not(.simpleSurface) #appsPanel :is(.acNav,.acFilters,.acTile,.acWindow:not(.acOverview .acWindow)) button:enabled:active{box-shadow:inset 0 0 0 1px #9e794e55,inset 0 2px 7px #24180929;transition-duration:70ms}
+ html:not(.simpleSurface) #appsPanel .acChooser svg{transition:rotate .21s var(--ease)}
+}
+@media(forced-colors:active){
+ #appsPanel :is(.acFilters,.acLayout) :is(button.on,button[aria-pressed=true]){outline:1px solid Highlight;outline-offset:-3px}
+ #appsPanel :is(.acTile,.acWindow,.acSearch){border-color:CanvasText}
+ #appsPanel .acTile .acPin{opacity:1}
+}
+html.simpleSurface #appsPanel :is(.acTile,.acWindow,.acFace,.acChooser svg){transition:none}
+
+
+
+
+html.simpleSurface :is(.acOpening,.acOpening *,.acOpening:before,.acOpeningMark:before,#appsPanel .acSwitching,#appsPanel .acLaunching){animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+
+ #appsPanel :is(.acTile,.acWindow,.acFace,.acChooser svg,.acSwitching,.acLaunching){transition:none;animation:none}
+}

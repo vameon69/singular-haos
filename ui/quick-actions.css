@@ -1,0 +1,134 @@
+/* Keep the launcher on one line, including the optional web beta badge. */
+header>.grow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .quickLauncher{flex:none;font-size:13px;gap:9px;border-radius:9px;padding:6px 8px 6px 11px;border:1px solid var(--line);color:var(--dim);background:var(--hover);white-space:nowrap}
+header .quickLauncher:hover,header .quickLauncher:focus-visible{color:var(--ink);border-color:var(--mint)}
+.quickLauncher svg{width:16px;height:16px}
+.quickLauncher kbd,#actionPalette kbd{font-weight:500;font-family:inherit;font-size:11px;line-height:1.5;border:1px solid var(--line);padding:1px 5px;border-radius:5px;color:var(--dim);white-space:nowrap}
+.quickLauncher kbd{margin-left:12px;background:var(--panel)}
+#actionPalette{
+ --accent:color-mix(in srgb,var(--mint) 9%,var(--panel));
+ --accent-line:color-mix(in srgb,var(--mint) 32%,var(--panel));
+ margin:clamp(10px,10vh,114px) auto auto;inset-inline:0;
+ padding:0;width:min(638px,95vw);max-width:calc(100vw - 18px);
+ height:min(614px,80vh);max-height:calc(100vh - 22px);
+ height:min(614px,80dvh);max-height:calc(100dvh - 22px);
+ border:1px solid var(--line);border-radius:18px;color:var(--ink);background:var(--panel);
+ box-shadow:0 24px 100px #03040755;overscroll-behavior:contain;
+}
+#actionPalette[open]{display:flex;flex-direction:column}
+#actionPalette::backdrop{background:#07080ab0;backdrop-filter:blur(5px)}
+dialog[open]~#actionPalette::backdrop{backdrop-filter:none;background:#07080aba}
+#actionPalette [hidden]{display:none}
+#actionPalette :where(button,.quickField,.quickHead,.quickTabs,.quickPages,.quickFoot,.quickKeys,.quickField>span){display:flex;align-items:center}
+#actionPalette :is(button,.quickField,.quickHead,.quickFoot,#quickFlags,#quickHint){flex-shrink:0}
+#actionPalette button{border-radius:8px;min-height:32px;padding:6px 10px;font-size:13px;gap:7px}
+#actionPalette button:focus-visible,.quickLauncher:focus-visible,.quickInPlan:focus-visible,.quickTarget{outline:2px solid var(--mint);outline-offset:-2px}
+.quickTarget{scroll-margin:14px;border-radius:8px}
+#connections.quickTarget{padding:10px}
+#actionPalette .quickField{padding:10px 14px 10px 22px;gap:13px;border-bottom:1px solid var(--line)}
+#actionPalette .quickField>span{color:var(--mint)}
+#actionPalette .quickField:focus-within{border-color:var(--accent-line)}
+#actionPalette .quickField>button{width:36px;height:36px;padding:0}
+#actionPalette input#quickQuery{font-size:17px;font-weight:450;padding:7px 0;min-width:0;width:100%;margin:0;line-height:1.5;height:auto;box-shadow:none;color:var(--ink);outline:0;background:transparent;border:0;caret-color:var(--mint);flex:1}
+#actionPalette input#quickQuery::placeholder{color:var(--dim);opacity:1}
+#actionPalette .quickHead{gap:5px;justify-content:space-between;flex-wrap:wrap;padding:10px 15px 9px}
+#actionPalette .quickTabs{flex-wrap:wrap;gap:5px}
+#actionPalette .quickTabs button[aria-pressed=true],#actionPalette #quickFlags button[aria-pressed=true]{background:var(--accent);color:var(--mint);}
+#actionPalette .quickTabs button[aria-pressed=true] kbd{color:inherit;border-color:var(--accent-line)}
+#actionPalette .quickPages{margin-left:auto;gap:3px}
+#actionPalette .quickPages button{padding:4px 6px}
+#quickCount{font-size:12px;color:var(--dim);padding:1px 7px;white-space:nowrap}
+#actionPalette #quickFlags:not([hidden]){display:flex;gap:4px;padding:0 15px 8px;flex-wrap:wrap}
+#actionPalette #quickFlags button{font-size:12px;min-height:30px;padding:5px 9px;border:1px solid var(--line)}
+#quickHint{padding:1px 24px 10px;color:var(--mint);font-size:13px;overflow-wrap:anywhere}
+#quickResults{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 4px 4px 11px;outline:none}
+#quickResults [role=option]{display:flex;gap:13px;align-items:center;cursor:pointer;min-height:62px;padding:10px 12px;border-radius:11px;border:1px solid transparent;scroll-margin:3px}
+#quickResults [role=option]:hover{background:var(--hover)}
+#quickResults [role=option][aria-selected=true]{background:var(--accent);border-color:var(--accent-line)}
+#quickResults :is(.quickGlyph,.quickArrow){width:32px;height:32px;display:grid;place-items:center;flex:none;color:var(--dim)}
+#quickResults .quickGlyph{background:var(--hover);border-radius:9px}
+#quickResults .quickArrow{visibility:hidden}
+#quickResults [aria-selected=true] :is(.quickGlyph,.quickArrow){color:var(--mint);visibility:visible}
+#quickResults bdi{display:block;font-weight:550;line-height:1.37;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#quickResults small{margin:3px 0 0}
+#quickResults small bdi{font-size:12px;font-weight:400;color:var(--dim)}
+#quickResults [aria-selected=true] bdi{white-space:normal;overflow-wrap:anywhere}
+#quickEmpty{margin:auto 0;padding:16px 8%;text-align:center;overflow:auto}
+#quickEmpty small{margin:8px 0 12px}
+#quickEmpty>div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#actionPalette #quickEmpty button{color:var(--mint);border:1px solid var(--line)}
+#actionPalette .quickFoot{font-size:12px;color:var(--dim);gap:12px;padding:13px 21px;margin-top:auto;justify-content:space-between;border-top:1px solid var(--line)}
+#actionPalette .quickKeys{gap:4px;white-space:nowrap}
+#quickNote{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fileSpot:not([hidden]){display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:8px 0;font-size:13px;color:var(--dim)}
+.fileSpot button{color:var(--mint)}
+#quickResults [role=option]{touch-action:manipulation}
+#actionPalette .quickKeys kbd:last-child{margin-left:10px}
+#profileDraft:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mint);font-size:13px;margin:8px 0}
+#profileDraft button{font-size:13px}
+#connections>button{margin-top:10px}
+@media(max-width:1120px){
+ header .quickLauncher kbd{display:none}
+}
+@media(max-width:825px),(min-width:941px) and (max-width:1030px){
+ header .quickLauncher{padding:8px;min-height:36px;min-width:36px;background:transparent;border-color:transparent}
+ header .quickLauncher svg{width:19px;height:19px}
+ header .quickLauncher span{display:none}
+}
+@media(max-width:580px),(max-height:570px){
+ #actionPalette{width:calc(100vw - 16px);max-width:640px;margin-top:8px;height:min(645px,96vh);height:min(645px,96dvh);border-radius:14px}
+ #actionPalette .quickKeys,#actionPalette .quickTabs kbd{display:none}
+ #actionPalette .quickField{padding:6px 8px 6px 14px;gap:9px}
+ #actionPalette input#quickQuery{font-size:16px}
+ #actionPalette .quickHead{padding:5px 8px;gap:0}
+ #actionPalette .quickTabs{gap:2px}
+ #actionPalette .quickTabs button{font-size:12px;padding:7px 8px;min-height:38px}
+ #actionPalette #quickFlags{padding:0 8px 4px;gap:3px}
+ #actionPalette #quickFlags button{padding:4px 7px;min-height:34px}
+ #actionPalette .quickFoot{padding:9px 14px}
+ #quickResults{padding:0 4px 3px 7px;scrollbar-gutter:auto}
+ #quickResults [role=option]{gap:9px;padding:7px 9px;min-height:55px}
+ #quickResults .quickArrow{display:none}
+ #quickCount{padding:1px 3px}
+ #actionPalette .quickPages:has(#quickPrev[hidden]){margin-inline:6px 0}
+ #quickResults .quickGlyph{width:27px;height:27px}
+ #quickHint{padding:2px 14px 6px}
+}
+@media(max-height:410px){
+ #actionPalette .quickFoot{display:none}
+ #actionPalette .quickHead{padding-block:2px}
+ #actionPalette .quickField{padding-block:1px}
+ #quickResults{min-height:80px}
+}
+@media(forced-colors:active){
+ #quickResults [role=option][aria-selected=true],#actionPalette button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #actionPalette[open]{animation:quickAppear .14s ease-out}
+ @keyframes quickAppear{from{opacity:.5;transform:translateY(-5px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+ #actionPalette button,.quickLauncher{transition:none}
+}
+
+#actionPalette.quickCovered .quickFoot{display:none}
+#actionPalette.quickCovered .quickField{padding-block:2px}
+#actionPalette.quickCovered .quickHead{padding-block:3px}
+#actionPalette.quickCovered #quickResults:not(:empty){min-height:64px}
+@media(pointer:coarse){
+ #actionPalette .quickField>button,#actionPalette .quickPages button{width:40px;height:40px}
+ #actionPalette .quickTabs button,#actionPalette #quickFlags button{min-height:38px}
+}
+
+@media(min-width:581px) and (min-height:571px){
+ #actionPalette.quickShort{height:fit-content;inset-block-end:auto;max-height:min(614px,80dvh)}
+ #actionPalette.quickShort #quickResults:not(:empty){padding-bottom:12px}
+ #actionPalette.quickShort #quickEmpty{padding:28px 8% 36px}
+}
+#quickResults .quickGlyph img{max-width:22px;max-height:22px;object-fit:contain}
+
+/* The clear slot is reserved while typing, including the empty field. */
+#actionPalette #quickClear{flex:none;color:var(--dim);justify-content:center;transition:color .15s,background-color .15s}
+#actionPalette #quickClear:disabled{visibility:hidden;pointer-events:none}
+#actionPalette #quickClear:enabled:hover{color:var(--ink);background:var(--hover)}
+#actionPalette #quickClear:focus-visible{outline:2px solid var(--mint);outline-offset:-1px}

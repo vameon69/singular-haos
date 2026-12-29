@@ -1,0 +1,155 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f0cc8a;--ink:#f3f2ef;--dim:#b2b1b0;--line:#ffffff20;--wash:#ffffff07;--bg:#121315}
+:root.light{color-scheme:light;--gold:#965214;--ink:#172b39;--dim:#465965;--line:#152d3f20;--wash:#ffffffb0;--bg:#eff4f6}
+body{height:100vh;margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",sans-serif;display:grid;grid-template-rows:auto 1fr auto}
+header,header>span,.status,footer{display:flex;align-items:center;gap:10px}
+header{border-bottom:1px solid var(--line);padding:17px 24px;font-weight:600;font-size:16px}
+header svg{color:var(--gold);width:22px;height:22px}
+#chip:disabled{opacity:1;cursor:default}
+#chip:enabled:hover{border-color:var(--gold)}
+#chip::after{content:"";display:inline-block;margin-left:7px;vertical-align:3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;width:5px;height:5px;transform:rotate(45deg)}
+#chip:disabled::after{visibility:hidden}
+#chip{margin-left:auto;border:1px solid transparent;letter-spacing:.02em;font-size:12px;color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent);border-radius:18px;padding:5px 12px}
+main{display:flex;flex-flow:column;min-height:0;padding:14px 24px 0}
+.meter{height:48px;flex-shrink:0}
+canvas{width:100%;height:44px;display:block}
+h1{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.4px;margin:0}
+.status{margin:5px 0 14px}
+#time{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--gold)}
+#preview{min-height:54px;overflow:auto;flex:1;background:var(--wash);border:1px solid var(--line);padding:12px 16px;border-radius:14px;word-break:break-word;white-space:pre-wrap;color:var(--dim)}
+#preview.received{font-size:16px;color:var(--ink)}
+progress{margin-top:10px;height:5px;width:100%;accent-color:var(--gold)}
+p{font-size:13px;color:var(--dim);margin:12px 0 0;min-height:42px}
+footer{padding:16px 24px 21px}
+footer:has(#sound:not([hidden])){gap:8px}
+footer:has(#sound:not([hidden])) button{padding-inline:11px}
+#tip{overflow-wrap:anywhere}
+#sound{color:var(--dim)}
+button{cursor:pointer;font:600 13px "Segoe UI";color:var(--ink);border:1px solid var(--line);padding:10px 14px;background:transparent;border-radius:12px}
+button:hover{background:var(--wash);border-color:var(--gold)}
+button:focus-visible,#preview:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+#cancel{margin-right:auto}
+#action:not(:has(+ #submit:not([hidden]))),#submit{background:linear-gradient(115deg,#ffe2b0,#e4b972);color:#241908;border-color:#ffffff20}
+#action:hover,#submit:hover{filter:brightness(1.06)}
+@media(max-height:399px){.meter{display:none}header,footer{padding-block:10px}}
+
+#preview[contenteditable="plaintext-only"]{cursor:text;user-select:text;caret-color:var(--gold);border-color:color-mix(in srgb,var(--gold) 33%,var(--line))}
+#preview[contenteditable="plaintext-only"]:focus{outline:2px solid var(--gold);outline-offset:2px}
+
+
+/* A single local action takes the place of Send. Keep the footer stable. */
+footer:has(#submit:not([hidden])){gap:7px}
+footer:has(#submit:not([hidden])) button{padding-inline:11px;white-space:nowrap}
+.lookup .meter{display:none}
+#lookup{
+ background:color-mix(in srgb,var(--gold) 8%,transparent);
+ color:var(--gold);
+ border:1px solid color-mix(in srgb,var(--gold) 24%,transparent);
+ border-radius:12px;
+ margin-top:10px;
+ padding:8px 12px;
+ font-size:13px;
+ line-height:1.35;
+ font-weight:600;
+ overflow-wrap:anywhere;
+ flex-shrink:0;
+}
+.lookup .status{margin:8px 0 12px}
+.lookup #tip{min-height:40px}
+@media(max-height:399px){
+ .lookup .status{margin:6px 0}
+ #lookup{font-size:13px;padding-block:5px}
+}
+
+#action{touch-action:none}
+#action[data-holding]{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 18%,transparent)}
+@media(prefers-reduced-motion:no-preference){#action{transition:box-shadow .16s ease,filter .16s ease}}
+
+#action[data-capture]{min-width:124px}
+#preview.ready{display:flex;flex-direction:column;justify-content:safe center;align-items:center;gap:13px;padding-inline:20px;text-align:center}
+#preview.ready strong{color:var(--ink);font-size:15px;font-weight:600}
+#preview.ready span{max-width:350px;line-height:1.45}
+#preview.ready kbd{font:inherit;font-size:13px;white-space:nowrap;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);border-bottom-width:2px;border-radius:7px;padding:2px 9px;background:color-mix(in srgb,var(--gold) 7%,transparent)}
+@media(max-height:419px){#preview.ready{gap:7px;font-size:13px;padding:8px 10px}}
+
+/* Keep essential actions inside the client area at larger Windows scales. */
+.warning,footer svg{display:none}
+.input-issue .meter{display:none}
+.input-issue .status{margin-top:14px}
+.input-issue .warning{display:block;width:23px;height:23px;color:var(--gold);flex:none}
+.input-issue #preview{display:flex;align-items:safe center;padding-inline:20px;font-size:15px;color:var(--ink)}
+#time{flex:none}
+#lookup:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body{grid-template-columns:minmax(0,1fr)}
+header,main,footer{min-width:0}
+#preview{overflow-wrap:anywhere}
+#tip{flex-shrink:0}
+#lookup{max-height:4.5lh;overflow:auto}
+@media(max-width:460px),(max-height:420px){
+ header,main,footer{padding-inline:14px}
+ header{padding-block:10px}
+ main{padding-top:6px}
+ .status,.input-issue .status,.lookup .status{margin:6px 0 9px}
+ h1{font-size:18px}
+ footer{padding-block:10px}
+ footer button,footer:has(#submit:not([hidden])) button,footer:has(#sound:not([hidden])) button{padding-inline:8px;white-space:normal}
+ footer:has(#submit:not([hidden])){gap:6px}
+ #tip,.lookup #tip{min-height:0;margin-top:8px;line-height:1.4}
+ #preview,.input-issue #preview{padding:9px 12px;font-size:14px}
+ #lookup{margin-top:7px;padding:6px 9px;max-height:4lh}
+}
+@media(max-width:390px),(max-height:340px){
+ header,main,footer{padding-inline:10px}
+ header{font-size:14px;padding-block:6px}
+ header>span{gap:6px}
+ header svg{height:18px;width:18px}
+ #chip{padding:4px 9px}
+ .meter{display:none}
+ h1{font-size:16px}
+ .input-issue .warning{width:18px;height:18px}
+ .status,.input-issue .status,.lookup .status{margin:2px 0 6px;gap:5px}
+ #preview,.input-issue #preview,#preview.ready{padding:7px 10px;line-height:1.4}
+ #preview.received{font-size:15px}
+ #preview.ready{gap:7px}
+ #preview.ready strong{font-size:14px}
+ #tip,.lookup #tip{font-size:12px;margin-top:6px}
+ #lookup{font-size:12px;padding:4px 8px;max-height:3.2lh}
+ footer,footer:has(#sound:not([hidden])){gap:6px;padding-block:7px}
+ footer button,footer:has(#submit:not([hidden])) button,footer:has(#sound:not([hidden])) button{font-size:12px;padding:7px 6px;border-radius:9px;min-height:33px}
+ #action[data-capture]{min-width:0}
+ footer:has(#submit:not([hidden])){gap:6px}
+ footer:has(#submit:not([hidden])) :is(#cancel,#retry){display:grid;place-items:center;width:36px;height:36px;padding:0;flex:none;margin:0;position:relative}
+ footer:has(#submit:not([hidden])) :is(#cancel,#retry) svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+ footer:has(#submit:not([hidden])) :is(#cancel,#retry) span{position:absolute;clip-path:inset(50%);inset:1px;overflow:hidden}
+ footer:has(#submit:not([hidden])) :is(#action,#submit){flex:auto;min-height:36px}
+ footer:has(#submit:not([hidden])) #action{margin-left:6px}
+}
+@media(max-width:290px),(max-height:270px){
+ header svg{display:none}
+ header{gap:4px;font-size:13px}
+ #chip{min-height:27px;padding:3px 6px;letter-spacing:0}
+ #chip:disabled::after{display:none}
+ main{padding-bottom:5px}
+ .status{flex:none}
+ #preview{min-height:68px}
+ #tip,.lookup #tip{padding-bottom:5px}
+ #time{font-size:12px}
+ footer,footer:has(#submit:not([hidden])){gap:4px;padding-inline:7px}
+ footer:has(#submit:not([hidden])) :is(#cancel,#retry){width:35px;height:35px}
+ footer:has(#submit:not([hidden])) #action{margin-left:0}
+ footer button,footer:has(#submit:not([hidden])) button,footer:has(#sound:not([hidden])) button{padding:5px;min-height:30px}
+}
+
+main{overflow:auto;overscroll-behavior:contain}
+#tip:focus-visible{outline:2px solid var(--gold);outline-offset:-1px;border-radius:4px}
+@media(max-height:300px){
+ .lookup #preview{min-height:45px}
+ .lookup #lookup{max-height:4lh}
+ .lookup #tip{margin-top:4px}
+}
+@media(max-height:270px){
+ .lookup #preview{min-height:58px}
+ .lookup #lookup{max-height:3lh}
+ .status,progress{flex-shrink:0}
+}
