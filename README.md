@@ -10,3 +10,7 @@ Open `index.html` in a modern browser for an offline example. Choose a month to 
 The snapshot excludes the desktop host, mobile application, server, credentials, and user data. It is a partial UI release, not the corresponding source for an installer containing TinyASR. The Windows 0.59.22 installer uses Vosk.
 
 See [LICENSE](LICENSE) for GNU GPL version 3.
+
+## [Singular Voice](voice/README.md)
+
+Build the independent local TinyASR dictation tool with Node.js. Its source is included under `voice/`.
