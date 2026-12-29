@@ -1121,7 +1121,12 @@ const DocumentsHub=(()=>{
    const nav=el('Nav')
    nav.innerHTML=(org?'<select id="sdSelect" aria-label="'+t('Company','Организация')+'">'+picker+state.orgs.map(o=>companyOption(o.id,orgLabel(o))).join('')+'</select>':'<strong>'+t('Organizations','Организации')+'</strong>')+
     btn('New','plus',t('Add company','Добавить организацию'),'outline')+
-    (org&&(!origin?.back||origin?.business)?btn('Brief','calendar-days',t('Brief and finances','Сводка и финансы'),'outline'):'')
+    (org&&(!origin?.back||origin?.business)?btn('Brief','calendar-days',t('Brief','Сводка'),'outline')+btn('Money','wallet',t('Money','Деньги'),'outline'):'')
+   on('Money',()=>{
+    const id=org.id
+    stop()
+    BusinessHub.open('bank',{company:id,back:()=>open({business:true,selected:id})})
+   })
    on('Brief',()=>{
     const id=org.id
     stop()

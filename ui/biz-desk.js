@@ -132,8 +132,8 @@ const BusinessHub=(()=>{
    partners=scope.flatMap(o=>(o.business?.partners||[]).map(p=>({o,p})))
    view=page==='calendar'?null:c.digest(scope,today,c.plus(today,35))
    top.innerHTML=bar('<select aria-label="'+t('Organization','Организация')+'" id="bizScope">'+opts([['',t('All organizations','Все организации')+' · '+all.length],...all.map(o=>[o.id,name(o)])],selected)+'</select>'+btn(t('Company card','Карточка компании'),docs,'building-2','','Orgs')+btn(t('Company news','Новости компаний'),news,'newspaper','outline','Pulse')+btn(state.prefs.enabled?state.prefs.time:t('Brief off','Сводка выкл.'),settings,'bell','outline','Time'))+
-    bar([['overview','Brief','Сводка'],['copilot','Copilot','Copilot'],['bank','Statements','Выписки'],['calendar','Calendar','Календарь'],['partners','Partners','Контрагенты'],['files','Documents','Документы'],['sign','Approvals','Согласование']].map(switchPage).join(''))
-   $('#bizScope').onchange=ev=>{if(!permitLeave()){ev.target.value=selected;return}selected=ev.target.value;party='';if(receipt)mode='plan';receipt='';focusKey='';dayReturn=null;render()}
+    bar([['overview','Brief','Сводка'],['copilot','Copilot','Copilot'],['bank','Money','Деньги'],['calendar','Calendar','Календарь'],['partners','Partners','Контрагенты'],['files','Documents','Документы'],['sign','Approvals','Согласование']].map(switchPage).join(''))
+   $('#bizScope').onchange=ev=>{if(!permitLeave()){ev.target.value=selected;return}bankMonth='';bankKind='all';bankSearch='';selected=ev.target.value;party='';if(receipt)mode='plan';receipt='';focusKey='';dayReturn=null;render()}
    ;({overview,copilot,bank,calendar,partners:directory,files,sign:approvals})[page]()
   }
   const forecast=globalThis.bizForecast
@@ -561,19 +561,60 @@ const BusinessHub=(()=>{
    const text=t('Hello,\n\nCould you confirm the payment date for '+ref+'? The due date was '+r.date+'. If you have already paid, please share the payment reference.\n\nThank you,\n','Добрый день!\n\nПодскажите, пожалуйста, когда ожидать оплату по «'+ref+'»? Срок оплаты был '+date(r.date)+'. Если вы уже оплатили, пришлите, пожалуйста, номер платёжного поручения.\n\nСпасибо!\n')+officialName(r.org)
    show('<h3>'+t('Payment reminder','Напоминание об оплате')+'</h3>'+hint(t('Editable draft. Send it yourself.','Черновик можно изменить. Отправьте его самостоятельно.'))+'<textarea id="bzLetter" rows="8">'+x(text)+'</textarea>'+bar(backTo(()=>detail(r))+btn(t('Select text','Выделить текст'),()=>$('#bzLetter').select(),'text-select','primary')))
   }
+  let bankMonth='',bankKind='all',bankSearch=''
   function bank(){
-   const {totals,repeats,unmatched}=singularDay.ledger(scope)
+   const {repeats,unmatched}=singularDay.ledger(scope)
    const items=scope.flatMap(o=>(o.business?.bank||[]).map(v=>({o,v}))).sort((a,b)=>b.v.when.localeCompare(a.v.when))
-   const free=new Set(unmatched.map(({v})=>v.hash))
+   const free=new Set(unmatched.map(({org,v})=>org.id+'|'+v.hash))
    const signed=(n,u)=>(n<0n?'−':'')+fmt(n<0n?-n:n,u)
    const heading=(v)=>'<h3>'+x(v)+'</h3>'
-   const line=(o,v)=>'<div class="bzDoc"><div><b>'+x(v.memo)+'</b>'+hint([name(o),v.when,free.has(v.hash)?t('Unlinked','Без связи'):t('Reconciled','Сверено')].join(' · '))+'</div>'+bar('<b>'+x((v.kind==='out'?'−':'+')+fmt(v.amount,v.unit))+'</b>'+btn(t('Remove','Убрать'),()=>ask(t('Remove this row and undo its payment record?','Убрать строку и отменить связанную отметку?'),async()=>{await api('bankRemove',{org:o.id,hash:v.hash,confirm:true});render()},t('Remove','Убрать')),'trash-2'))+'</div>'
-   const list=(n=30)=>show('<div class="bzHero">'+hint('SINGULAR BUSINESS 2.0')+heading(t('Reconcile payments','Сверить платежи'))+
-    hint(t('CSV, XLSX or PDF up to 600 rows. Date, Amount, Currency, Description. Negative amounts are debits.','CSV, XLSX или PDF до 600 строк. Дата, Сумма, Валюта, Назначение. Расходы со знаком минус.'))+
-    bar(btn(t('Import statement','Добавить выписку'),()=>choose(importBank),'file-up','primary','ImportBank')+btn(t('Invoices in Gmail','Счета в Gmail'),()=>choose(()=>inbox('newer_than:14d {subject:invoice subject:счет subject:счёт}')),'mail'))+'</div>'+
-    (totals.length?heading(t('Cash flow · imported rows','Движение денег по выпискам'))+totals.map(v=>'<div class="bzDoc"><b>'+x(name(v.org))+'</b>'+bar(hint('+'+fmt(v.in,v.unit)+'   −'+fmt(v.out,v.unit))+'<strong>'+x(signed(v.in-v.out,v.unit))+'</strong>')+'</div>').join('')+hint(t('Includes all imported dates. Check for transfers between your own accounts.','За все загруженные даты. Проверьте переводы между своими счетами.')):'')+
-    (repeats.length?heading(t('Check repeated debits','Проверьте повторные списания'))+repeats.slice(0,20).map(z=>'<div class="bzDoc">'+hint(name(z.org)+' · '+(z.monthly?t('Possible subscription','Возможная подписка'):t('Close together','В течение двух дней')))+'<b>'+x(z.v.memo+' · '+fmt(z.v.amount,z.v.unit)+' × '+z.count)+'</b></div>').join(''):'')+
-    (items.length?heading(t('Transactions','Операции')+' · '+items.length)+items.slice(0,n).map(({o,v})=>line(o,v)).join('')+(items.length>n?btn(t('Show more','Ещё'),()=>list(n+30)):''):''))
+   const line=(o,v)=>'<div class="bzDoc"><div><b>'+x(v.memo)+'</b>'+hint([name(o),v.when,free.has(o.id+'|'+v.hash)?t('Unlinked','Без связи'):t('Reconciled','Сверено')].join(' · '))+'</div>'+bar('<b>'+x((v.kind==='out'?'−':'+')+fmt(v.amount,v.unit))+'</b>'+btn(t('Remove','Убрать'),()=>ask(t('Remove this row and undo its payment record?','Убрать строку и отменить связанную отметку?'),async()=>{await api('bankRemove',{org:o.id,hash:v.hash,confirm:true});render()},t('Remove','Убрать')),'trash-2'))+'</div>'
+   const allRows=items
+   const periods=[...new Set(items.map(({v})=>v.when.slice(0,7)))]
+   if(!periods.includes(bankMonth))bankMonth=''
+   const names={all:t('All transactions','Все операции'),in:t('Incoming','Поступления'),out:t('Outgoing','Расходы'),free:t('Unlinked','Без связи')}
+   const list=(n=30)=>{
+    const filtered=allRows.filter(({v,o})=> (!bankMonth||v.when.startsWith(bankMonth))&&
+     (bankKind==='all'||v.kind===bankKind||bankKind==='free'&&free.has(o.id+'|'+v.hash))&&
+     (!bankSearch||[v.memo,name(o),v.unit].join(' ').toLowerCase().includes(bankSearch.trim().toLowerCase())))
+    const sums=new Map()
+    for(const {o,v} of filtered){
+     const k=o.id+'|'+v.unit
+     if(!sums.has(k))sums.set(k,{o,unit:v.unit,in:0n,out:0n})
+     sums.get(k)[v.kind]+=BigInt(v.amount)
+    }
+    const tile=(label,value)=>'<div>'+hint(label)+'<strong>'+x(value)+'</strong></div>'
+    const stats=Array.from(sums.values(),v=>'<section class="cashOverview">'+heading(name(v.o)+' · '+v.unit)+'<div class="cashTiles">'+
+      tile(names.in,fmt(v.in,v.unit))+tile(names.out,fmt(v.out,v.unit))+
+      tile(t('Net movement','Изменение'),signed(v.in-v.out,v.unit))+'</div></section>').join('')
+    const controls='<div class="cashTools"><select aria-label="'+t('Period','Период')+'" id="cashPeriod">'+opts([['',t('All dates','Все даты')],...periods.map(s=>[s,new Date(s+'-01T00:00:00Z').toLocaleDateString(en()?'en-GB':'ru-RU',{timeZone:'UTC',month:'long',year:'numeric'})])],bankMonth)+'</select>'+
+     '<select aria-label="'+t('Type','Тип операции')+'" id="cashKind">'+opts(Object.entries(names),bankKind)+'</select>'+
+     '<input type="search" id="cashQuery" maxlength="90" value="'+x(bankSearch)+'" placeholder="'+t('Description or company','Назначение или компания')+'" aria-label="'+t('Search transactions','Поиск по операциям')+'"></div>'
+    const overview='<div class="cashHead"><div>'+heading(t('Money','Деньги'))+hint(t('Imported statements · CSV, XLSX or PDF · up to 600 rows','По выпискам · CSV, XLSX или PDF до 600 строк'))+'</div>'+
+      bar(btn(t('Add statement','Добавить выписку'),()=>choose(importBank),'file-up','primary','ImportBank')+
+      btn(t('Forecast','Прогноз'),()=>chooseForecast(null),'chart-line','outline','CashForecast')+
+      btn(t('Invoices in Gmail','Счета в Gmail'),()=>choose(()=>inbox('newer_than:14d {subject:invoice subject:счет subject:счёт}')),'mail'))+'</div>'
+    if(!allRows.length)return show(overview+'<div class="cashEmpty">'+icon('chart-no-axes-combined')+
+     heading(t('See where your money goes','Куда уходят деньги'))+
+     hint(t('Import a statement with Date, Amount, Currency and Description. Use a minus sign for debits. Review rows before saving.','Добавьте выписку с датой, суммой, валютой и назначением. Расходы укажите со знаком минус. Перед сохранением можно проверить строки.'))+'</div>')
+    const warnings=(!bankMonth&&bankKind==='all'&&!bankSearch&&repeats.length)?
+      '<details><summary>'+x(t('Check repeated debits','Похожие списания'))+' · '+repeats.length+'</summary>'+
+       repeats.slice(0,20).map(z=>'<div class="bzDoc">'+hint(name(z.org)+' · '+(z.monthly?t('Possible subscription','Возможная подписка'):t('Within two days','В течение двух дней')))+'<b>'+x(z.v.memo+' · '+fmt(z.v.amount,z.v.unit)+' × '+z.count)+'</b></div>').join('')+'</details>':''
+    const lines=filtered.length?stats+hint(t('Totals reflect the visible selection including transfers between your own accounts.','Суммы по выбранным операциям включают переводы между своими счетами.'))+
+     warnings+heading(t('Transactions','Операции')+' · '+filtered.length)+filtered.slice(0,n).map(({o,v})=>line(o,v)).join('')+
+     (filtered.length>n?btn(t('Show more','Ещё'),()=>{const y=modal.scrollTop;list(n+30);modal.scrollTop=y},'chevron-down'):''):
+     empty(t('No matching transactions','Нет подходящих операций'))+btn(t('Reset filters','Сбросить фильтры'),()=>{bankMonth='';bankKind='all';bankSearch='';list()})
+    const keep=document.activeElement?.id,pos=keep==='cashQuery'?document.activeElement.selectionStart:0
+    show(overview+controls+lines)
+    $('#cashPeriod').onchange=ev=>{bankMonth=ev.target.value;list()}
+    $('#cashKind').onchange=ev=>{bankKind=ev.target.value;list()}
+    $('#cashQuery').oninput=ev=>{bankSearch=ev.target.value;list()}
+    if(['cashQuery','cashPeriod','cashKind'].includes(keep)){
+     const node=document.getElementById(keep)
+     node.focus({preventScroll:true})
+     if(keep==='cashQuery')node.setSelectionRange(pos,pos)
+    }
+   }
    list()
   }
   async function importBank(){

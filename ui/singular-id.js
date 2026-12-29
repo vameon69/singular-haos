@@ -24,10 +24,15 @@ const singularID=(()=>{
     `<b class="sid-pin" dir="ltr">${esc(code)}</b><small id="sidUntil"></small>`+button('cancel',t('Cancel sign-in','Отменить вход')))
   if(starting)return welcome('globe',t('Opening your browser…','Открываем браузер…'),t('Return here to compare the codes.','Вернитесь сюда, чтобы сверить коды.'))
   if(current?.expired)return welcome('clock-3',t('Session expired','Сеанс истёк'),t('Sign in again to resume sync on this PC.','Войдите снова, чтобы возобновить синхронизацию на ПК.'),button('out',t('Back to sign-in','Вернуться ко входу'),true))
-  return (loginNote?issue(loginNote):'')+welcome('monitor-smartphone',t('One account across devices','Один аккаунт на всех устройствах'),
-   t('Use the same email on your phone and PC. Sync notes and settings, or continue a task with AI.','Войдите с одной почтой на телефоне и ПК, чтобы синхронизировать заметки и продолжать задачи с ИИ.'),
+  return (loginNote?issue(loginNote):'')+'<div class="sid-guest">'+welcome('monitor-smartphone',t('One account across devices','Один аккаунт на всех устройствах'),
+   t('Sign in with the same email on your phone and PC.','На телефоне и ПК войдите с одной почтой.'),
    button('start',t('Sign in with Google or email','Войти через Google или почту')+icon('arrow-up-right'),true))+
-   `<div class="sid-footer">${capsule('pcCode','key-round',t('Enter a PC code','Ввести код для ПК'),t('If you got one on the website','Если получили его на сайте'))}</div>`
+   `<div class="sid-info"><b>${t('After sign-in','После входа')}</b>${[
+   ['monitor-smartphone',t('See connected devices','Подключённые устройства')],
+   ['notebook-pen',t('Keep notes and settings in sync','Общие заметки и настройки')],
+   ['layers',t('Resume AI tasks on your other device','Продолжение задач с ИИ')]
+  ].map(([g,h])=>'<div>'+badge(g)+esc(h)+'</div>').join('')}<small>${t('Your personal journal stays on this device.','Личный дневник остаётся на этом устройстве.')}</small></div>
+  <div class="sid-footer">${capsule('pcCode','key-round',t('Enter a PC code','Ввести код для ПК'),t('If you got one on the website','Если получили его на сайте'))}</div></div>`
  }
  function updateStatus(root){
   const el=root?.querySelector('#sidStatus'),c=current
@@ -63,9 +68,16 @@ const singularID=(()=>{
    <p>${t('Files and photos do not sync through Singular ID. You can send selected files using a QR code.','Singular ID не синхронизирует файлы и фото. Выбранные файлы можно передать по QR-коду.')}</p>
    <p>${t('Continuity has its own setting for projects and AI conversations under Resume a task.','Для проектов и переписки с ИИ есть отдельная настройка Continuity в разделе «Продолжить задачу».')}</p>
    </details>`
+  const devices=c.devices||[],tasks=c.draft?.tasks||[]
+  const jump=(tab,g,title,line)=>'<button type="button" data-tab="'+tab+'">'+badge(g)+'<span><b>'+esc(title)+'</b><small>'+esc(line)+'</small></span>'+icon('chevron-right')+'</button>'
+  const summary=devices.slice(0,2).map(d=>d.label||t('Device','Устройство')).join(' · ')
+  const number=tasks.filter(v=>!v.done).length
   return `<div class="sid-sync"><div><b>${t('Sync on this PC','Синхронизация на ПК')}</b><p>${explanation}</p></div>
    ${button('toggle',c.enabled?t('Pause','На паузу'):t('Enable','Включить'),!c.enabled)}</div>
-   ${details}<div class="sid-footer">${c.enabled?capsule('continuity','layers-3',t('Resume a task','Продолжить задачу'),t('Projects and AI chats','Проекты и чаты с ИИ')):''}${qr()}</div>`
+   <div class="sid-footer sid-tiles">
+   ${jump('list','monitor-smartphone',t('Connected devices','Подключённые устройства')+' · '+devices.length,summary||t('Connect a phone','Подключить телефон'))}
+   ${c.enabled?jump('book','notebook-pen',t('Notes and tasks','Заметки и задачи'),number?t('Open tasks · ','Открытых задач · ')+number:t('Open notebook','Открыть блокнот')):''}
+   ${c.enabled?capsule('continuity','layers-3',t('Resume a task','Продолжить задачу'),t('Projects and AI chats','Проекты и чаты с ИИ')):''}${qr()}</div>${details}`
  }
  function deviceList(list){
   const rows=list.slice().sort((a,b)=>Number(!!b.current)-Number(!!a.current)).map(k=>{
@@ -132,7 +144,7 @@ const singularID=(()=>{
   const body=id==='list'?deviceList(devices):id==='book'?notebook(c.draft,root):c.conflict?differences(c):overview(c)
   return `<div class="sid-head"><span class="sid-initial">${esc([...(c.email||'S')][0].toUpperCase())}</span><div><strong dir="auto">${esc(c.email||'Singular ID')}</strong><small id="sidStatus" role="status"></small></div>${button('sync',icon('refresh-cw')+'<span hidden>'+t('Retry','Повторить')+'</span>')}</div>
    <div class="sid-alert" role="alert" id="sidWrite" hidden>${icon('info')}<span>${t('Could not save edits. Keep HAOS open and retry.','Не удалось сохранить правки. Оставьте HAOS открытым и повторите.')}</span>${button('retryWrite',t('Retry','Повторить'))}</div>
-   ${root.confirming?ask(root.confirming):`<div role="tablist" aria-label="Singular ID">${modes.map(([tab,text])=>`<button type="button" id="sidTab-${tab}" role="tab" aria-controls="sidPanel" data-tab="${tab}" aria-selected="${tab===id}" tabindex="${tab===id?0:-1}">${text}</button>`).join('')}</div>
+   ${root.confirming?ask(root.confirming):`<div role="tablist" aria-label="Singular ID"><!-- local views -->${modes.map(([tab,text])=>`<button type="button" id="sidTab-${tab}" role="tab" aria-controls="sidPanel" data-tab="${tab}" aria-selected="${tab===id}" tabindex="${tab===id?0:-1}">${icon(({home:'layout-grid',list:'monitor-smartphone',book:'notebook-pen'})[tab])}${text}</button>`).join('')}</div>
     <div id="sidPanel" role="tabpanel" aria-labelledby="sidTab-${id}">${body}</div>
     ${id==='home'?`<div class="sid-exit">${button('out',icon('log-out')+t('Sign out on this PC','Выйти на этом ПК'))}</div>`:''}`}`
  }
@@ -601,7 +613,7 @@ const singularID=(()=>{
    setTimeout(()=>{if(usable()&&!root.busy&&!code&&!starting)render()},0)
   }
  }
- async function open(){
+ async function open(section='home'){
   pop('Singular ID',`<section id="sharedId"><div class="sid-loading" role="status" aria-busy="true">${badge('monitor-smartphone')}${busyCopy()}</div></section>`)
   const root=box()
   if(!root)return
@@ -625,6 +637,7 @@ const singularID=(()=>{
    if(before!==serial||owner!==epoch||code||starting){render(true);return}
    if(writeFailed&&current?.key&&local?.key===current.key){render(true);return}
    receive(local)
+   if(section==='list'&&current?.signed&&!current.expired&&same(root))toggleTab(root,'list')
    void sync()
   }catch{
    root.loading=false

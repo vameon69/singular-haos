@@ -57,6 +57,17 @@ function refreshDetails(edited=false){
  if(company){companyActions(edited);return}
  if(reviewOnly)return
  const button=$('#submit'),summary=$('#lookup')
+ const direct=!journalLimit&&target&&phase==='done'&&usable()&&globalThis.haosShortcut?.(words())
+ if(direct){
+  if(edited)delaySend()
+  lookup='';localOnly=true;summary.hidden=true;summary.textContent=''
+  document.body.classList.remove('lookup')
+  button.hidden=false;button.disabled=performance.now()<sendAfter
+  button.title=button.textContent=t('Open · ','Открыть · ')+t(direct.en,direct.ru)
+  $('#state').textContent=t('Local shortcut','Команда на ПК')
+  tip.textContent=t('Only opens the section. No AI request.','Откроется раздел. Запрос к ИИ не нужен.')
+  return
+ }
  const next=!journalLimit&&target&&phase==='done'&&usable()?localDetails(words(),edited?'':interimDetails):''
  if(edited)interimDetails=''
  if(edited&&!!lookup!==!!next)delaySend()
@@ -131,6 +142,7 @@ text.addEventListener('input',()=>{
 })
 let sendAfter=0
 function display(op,value){
+ if(op==='tiny'){$('#chip').textContent='TinyASR · RU';return}
  if(op==='input'){endpoint=value;return}
  if(op==='ready'||op==='starting'){summary=null;endpoint=null}
  if(op==='company'){company=value===true;$('#title').textContent=t('Company','Компания');return}
@@ -489,7 +501,8 @@ $('#submit').onclick=async event=>{
   return
  }
  // No fall-through from a local search to sending the text to a provider.
- if(lookup){
+ if(globalThis.haosShortcut?.(words())){await api.control('navigate',words()).catch(()=>{})}
+ else if(lookup){
   if(lookup===localDetails(words(),interimDetails))await api.control('lookup',{source:words(),request:lookup}).catch(()=>{})
  }else if(!localOnly)await api.control('submit',words()).catch(()=>{})
  b.disabled=false

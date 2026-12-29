@@ -134,10 +134,15 @@ const Today=(()=>{
    }
    const mode=rows.length>1?button(t('One at a time','По одному'),()=>step(at<0?0:-1),'','outline','Mode'):''
    const nav=mode?'<div id="tdPager" hidden>'+button(t('Previous','Назад'),()=>step(at-1),'chevron-left','outline','Prev')+'<span id="tdPosition"></span>'+button(t('Next','Дальше'),()=>step(at+1),'chevron-right','outline','Next')+'</div>':''
-   show('<div class="tdLead">'+hint('SINGULAR TODAY   /   '+short(c.local()).toUpperCase())+'<div class="tdLine">'+h(rows.length?t('What needs attention','Что требует внимания'):t('Nothing urgent in connected sources','В подключённых разделах нет срочных дел'))+mode+'</div>'+
-    hint(t('Checks on this PC. Add a schedule to include Gmail.','Проверки на этом ПК. Подключить Gmail можно в сценариях.'))+'</div>'+
-    nav+'<div id="tdList" aria-live="polite" aria-atomic="true">'+rows.join('')+'</div>'+
-    bar(button(t('Business 2.0','Бизнес 2.0'),()=>toBusiness(),'briefcase-business','outline')+button(t('Import statement','Добавить выписку'),()=>toBusiness('bank'),'landmark','outline','Bank')+button(t('Agent history','История агентов'),()=>leave(()=>go(5)),'history','outline')+button(t('Refresh','Обновить'),()=>page(tab),'refresh-cw'))+'<div id="pToday"></div>')
+   const tile=(label,desc,fn,g,id='')=>button(label,fn,g,'tdTile',id).replace('</button>',hint(desc)+'</button>')
+   const tools='<div class="tdTools">'+
+    tile(t('Business','Бизнес'),t('Companies and contracts','Организации и договоры'),()=>toBusiness(),'briefcase-business')+
+    tile(t('Money','Деньги'),t('Statements and cash flow','Выписки и движение денег'),()=>toBusiness('bank'),'landmark','Bank')+
+    tile(t('Agent history','История агентов'),t('Return to a task','Вернуться к задаче'),()=>leave(()=>go(5)),'history')+'</div>'
+   show('<div class="tdLead"><div class="tdLine">'+hint('SINGULAR TODAY   /   '+short(c.local()).toUpperCase())+button(t('Refresh','Обновить'),()=>page(tab),'refresh-cw')+'</div></div>'+
+    tools+'<div class="tdLine">'+h(rows.length?t('What needs attention','Что требует внимания'):t('Nothing urgent in connected sources','В подключённых разделах нет срочных дел'))+mode+'</div>'+
+    hint(t('Checked on this PC. Add Gmail under Automations.','Проверено на ПК. Gmail можно подключить в сценариях.'))+
+    nav+'<div id="tdList" aria-live="polite" aria-atomic="true">'+rows.join('')+'</div><div id="pToday"></div>')
    if(typeof Pulse!=='undefined'&&$('#pToday'))Pulse.today($('#pToday'),leave,()=>{if(gen===epoch)open(tab,q)})
   }
   const types=core.types.map((k,i)=>[k,[t('Payments and deadlines','Оплаты и сроки'),t('Gmail · invoice subjects','Gmail · письма о счетах'),t('Compare two documents','Сравнить два документа'),t('Repeated charges','Повторные списания'),t('Gmail · unread','Gmail · непрочитанные')][i]])

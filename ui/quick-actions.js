@@ -178,6 +178,7 @@ const quickActions=(()=>{
     add('Workflow',t('Automations','Автоматизации'),t('Review local rules','Правила на этом компьютере'),'automation automations rules правила автоматизация сценарии',()=>Today.open('rules'))
     add('Plane',t('Flights','Авиабилеты'),t('Compare travel dates','Выбрать дни поездки'),'travel flights tickets билеты перелеты перелёты рейсы путешествия',()=>Today.open('travel'))
    }
+   if(typeof BusinessHub!=='undefined')add('Wallet',t('Money','Деньги'),t('Cash flow and bank statements','Выписки и движение денег'),'финансы счета расходы доходы деньги выписка cashflow bank money',()=>BusinessHub.open('bank'))
    if(typeof BusinessHub!=='undefined')add('BriefcaseBusiness','Singular Business',t('Companies and contracts','Организации и договоры'),'business организации договоры бизнес контракты реквизиты companies contracts',()=>BusinessHub.open())
    if(typeof Pulse!=='undefined')add('Newspaper','Singular Pulse',t('News by topic','Новости по темам'),'pulse news feed пульс новости лента источники',()=>Pulse.open())
    if(typeof singularPDF!=='undefined')add('FilePenLine','Singular PDF',t('Edit a document','Изменить документ'),'pdf editor edit sign text редактор пдф изменить текст подписать',()=>singularPDF.open())
